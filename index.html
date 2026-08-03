@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jackeliny Vieira — E-commerce & FullStack Jr</title>
+<style>
+  :root {
+    --navy: #2B2E33;
+    --navy-deep: #1E2024;
+    --ink: #16181C;
+    --pink: #4A4F57;
+    --paper: #F7F8FA;
+    --paper-alt: #EFF2F6;
+    --slate: #5B6472;
+    --slate-light: #8993A3;
+    --line: #DFE3E9;
+    --white: #FFFFFF;
+    --whatsapp: #25D366;
+    --whatsapp-dark: #1DA851;
+    --black: #16181C;
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .mono {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  ::selection { background: var(--pink); color: white; }
+
+  :focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(247, 248, 250, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .nav-name {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .nav-links a {
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--pink); }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: var(--pink);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink);
+    display: inline-block;
+  }
+  h1 {
+    font-size: clamp(34px, 5.4vw, 54px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    max-width: 760px;
+  }
+  h1 span.accent { color: var(--navy); }
+  .hero-sub {
+    margin-top: 22px;
+    font-size: 18px;
+    color: var(--slate);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.18s ease;
+    border: 1.5px solid transparent;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: var(--pink);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    border-color: var(--line);
+    color: var(--ink);
+    background: var(--white);
+  }
+  .btn-ghost:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .btn-whatsapp {
+    background: var(--whatsapp);
+    color: white;
+  }
+  .btn-whatsapp:hover {
+    background: var(--whatsapp-dark);
+    transform: translateY(-1px);
+  }
+  .btn-email {
+    background: var(--black);
+    color: white;
+  }
+  .btn-email:hover {
+    background: #303338;
+    transform: translateY(-1px);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section { padding: 76px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head { margin-bottom: 40px; }
+  .section-tag {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12.5px;
+    color: var(--slate-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(24px, 3.4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .section-desc {
+    margin-top: 12px;
+    color: var(--slate);
+    max-width: 620px;
+    font-size: 15.5px;
+  }
+
+  /* ---------- DEMO (signature element) ---------- */
+  .demo-card {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 36px;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  @media (max-width: 720px) {
+    .demo-card { grid-template-columns: 1fr; }
+  }
+  .demo-left h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .demo-left p {
+    font-size: 14px;
+    color: #B9C1CE;
+    line-height: 1.65;
+  }
+  .demo-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.06);
+    border-left: 2px solid var(--pink);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #E4E8EE;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    min-height: 68px;
+    transition: opacity 0.15s ease;
+  }
+  .field-group { margin-bottom: 18px; }
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #8993A3;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  select, input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14.5px;
+    appearance: none;
+  }
+  /* Corrige contraste da lista nativa do <select>: sem isso, o navegador
+     renderiza as opções com fundo branco e texto branco (herdado do
+     select), ficando ilegível até passar o mouse (que aplica o highlight
+     de seleção do sistema operacional). */
+  select option {
+    color: var(--ink);
+    background: var(--white);
+  }
+  select:focus, input:focus {
+    border-color: rgba(255,255,255,0.35);
+    outline: none;
+  }
+  .field-conditional {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.28s ease;
+  }
+  .field-conditional.open {
+    max-height: 120px;
+    opacity: 1;
+  }
+  .payload-label {
+    font-size: 12px;
+    color: var(--slate-light);
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 4px;
+  }
+  pre.payload {
+    margin-top: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12.5px;
+    color: #9FD8B8;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  .timeline-item:first-child { border-top: none; }
+  .timeline-period {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: var(--slate-light);
+    padding-top: 3px;
+  }
+  .timeline-role {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .timeline-role span {
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .timeline-item p {
+    margin-top: 8px;
+    color: var(--slate);
+    font-size: 14.5px;
+    max-width: 560px;
+  }
+  .tag-row {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--paper-alt);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--slate);
+  }
+
+  .project-subblock {
+    margin-top: 20px;
+    padding: 18px 20px;
+    border-left: 2px solid var(--line);
+    background: var(--paper-alt);
+    border-radius: 0 10px 10px 0;
+  }
+  .project-subblock-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .project-subblock p {
+    font-size: 14px;
+    color: var(--slate);
+    margin-top: 0;
+    max-width: 100%;
+  }
+  .project-subblock .tag-row { margin-top: 10px; }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 780px) {
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .project-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-3px);
+  }
+  .project-num {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: var(--pink);
+    margin-bottom: 14px;
+  }
+  .project-card h3 {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .project-card p {
+    font-size: 13.5px;
+    color: var(--slate);
+    line-height: 1.55;
+    flex-grow: 1;
+  }
+  .project-link {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .project-card:hover .project-link { color: var(--pink); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 40px;
+  }
+  @media (max-width: 640px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+  .skill-group h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .skill-group .tag-row { margin-top: 0; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 60px 0 48px;
+    text-align: center;
+  }
+  footer h2 {
+    font-size: clamp(24px, 3.6vw, 34px);
+  }
+  footer p {
+    margin-top: 14px;
+    color: var(--slate);
+    font-size: 15px;
+  }
+  .footer-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .footer-meta {
+    margin-top: 52px;
+    font-size: 12.5px;
+    color: var(--slate-light);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Jackeliny Vieira</div>
+    <ul class="nav-links">
+      <li><a href="#demo">Como penso</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">e-commerce · desenvolvimento · automação</div>
+    <h1>Resolvo o problema de <span class="accent">negócio</span> e escrevo o código que o resolve.</h1>
+    <p class="hero-sub">
+      Analista de E-commerce e Desenvolvedora FullStack Jr. Trabalho na fronteira entre
+      UX/CRO e engenharia — Shopify, APIs, automações — porque entendo os dois lados
+      da mesma decisão.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener">Falar comigo</a>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Prova, não promessa</div>
+      <h2>Um bug real que eu já corrigi — rodando aqui</h2>
+      <p class="section-desc">
+        Em produção, um formulário de checkout guardava um campo de "especialidade"
+        mesmo depois do usuário trocar para uma profissão que não precisava dele.
+        Mexa nos campos abaixo e veja a mesma regra aplicada ao vivo.
+      </p>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-left">
+        <h3>Por que isso importa</h3>
+        <p>
+          Esconder um campo na tela não é suficiente — se o valor antigo continuar
+          salvo por trás, ele reaparece em relatórios, integrações e no back-office.
+          O estado precisa ser limpo no momento da mudança, não só a interface.
+        </p>
+        <div class="demo-note" id="demoNote">
+          Escolha uma profissão ao lado para ver a regra em ação.
+        </div>
+      </div>
+
+      <div class="demo-right">
+        <div class="field-group">
+          <label for="profession">Profissão</label>
+          <select id="profession">
+            <option value="">Selecione</option>
+            <option value="developer">Desenvolvedor(a)</option>
+            <option value="designer">Designer</option>
+            <option value="marketing">Marketing</option>
+            <option value="other">Outro</option>
+          </select>
+        </div>
+
+        <div class="field-conditional" id="specialtyWrap">
+          <div class="field-group">
+            <label for="specialty">Especialidade</label>
+            <input type="text" id="specialty" placeholder="ex: Backend, Motion, SEO...">
+          </div>
+        </div>
+
+        <div class="payload-label">estado enviado ao servidor:</div>
+        <pre class="payload" id="payloadPreview">{ "profession": null, "specialty": null }</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Trajetória</div>
+      <h2>Experiência</h2>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Mar/2026 — atual</div>
+      <div>
+        <div class="timeline-role"><span>Desenvolvedora FullStack Jr</span> · Smart GR</div>
+        <p>
+          Front-end de temas Shopify, Checkout UI Extensions em React, back-end em
+          Node.js sobre VPS própria, automações server-side com Cloudflare Workers e
+          Firebase/Firestore, integrações via API com Bitrix24, Pagar.me e Bling ERP.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Shopify Liquid</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Cloudflare Workers</span>
+          <span class="tag">Firestore</span>
+        </div>
+
+        <div class="project-subblock">
+          <div class="project-subblock-title">Principal projeto: Portal do Revendedor</div>
+          <p>
+            Desenvolvimento completo do portal B2B para revendedores: login por CNPJ
+            com Firebase Authentication, controle de acesso e área exclusiva, cursos
+            e biblioteca de materiais, landing pages individuais por parceiro e
+            integração direta com o catálogo Shopify.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Firebase Auth</span>
+            <span class="tag">Firestore</span>
+            <span class="tag">Shopify Storefront API</span>
+            <span class="tag">Cloudflare Pages</span>
+          </div>
+        </div>
+
+        <div class="project-subblock">
+          <div class="project-subblock-title">Também dentro do cargo: Infraestrutura & Automações</div>
+          <p>
+            Participação direta na migração de infraestrutura da empresa (avaliação
+            de AWS, DigitalOcean, Cloudflare e Hostinger, com levantamento de Docker,
+            Redis, Prisma e SQLite), estruturação de automações em Google Apps
+            Script para importação de pedidos Shopify, e estudo aprofundado da
+            integração Bitrix24 + Instagram (Meta Developers, Instagram Graph API,
+            geração automática de leads). Também conduziu uma auditoria inicial de
+            segurança sobre exposição de APIs, variáveis de ambiente e permissões
+            do Firebase.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Docker</span>
+            <span class="tag">Google Apps Script</span>
+            <span class="tag">Meta Developers</span>
+            <span class="tag">Bitrix24 CRM</span>
+            <span class="tag">Segurança de APIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Jun/2025 — Fev/2026</div>
+      <div>
+        <div class="timeline-role"><span>Analista de E-commerce</span> · Singular Medicamentos Especiais</div>
+        <p>
+          Gestão e operação do e-commerce (plataforma Wake Commerce) com foco em
+          performance e experiência do usuário, incluindo desenvolvimento front-end
+          direto na plataforma (React, JavaScript, HTML, CSS) e análise de dados via
+          Google Analytics e Google Ads.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Wake Commerce</span>
+          <span class="tag">React</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Google Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Código aberto</div>
+      <h2>Projetos de exemplo</h2>
+      <p class="section-desc">
+        Versões genéricas e recriadas do zero — sem dados ou lógica proprietária de
+        empregadores — demonstrando os mesmos padrões arquiteturais que aplico no
+        trabalho real.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      <a class="project-card" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/checkout-extension-example" target="_blank" rel="noopener">
+        <div class="project-num">01</div>
+        <h3>Checkout UI Extension</h3>
+        <p>Extensão de checkout Shopify em React com campo condicional e limpeza explícita de estado ao trocar de opção.</p>
+        <div class="project-link">Ver no GitHub →</div>
+      </a>
+
+      <a class="project-card" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/cloudflare-worker-example" target="_blank" rel="noopener">
+        <div class="project-num">02</div>
+        <h3>Cloudflare Worker</h3>
+        <p>Webhook receiver com KV, idempotência por chave determinística e distribuição round-robin de leads.</p>
+        <div class="project-link">Ver no GitHub →</div>
+      </a>
+
+      <a class="project-card" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/node-api-example" target="_blank" rel="noopener">
+        <div class="project-num">03</div>
+        <h3>API REST — Perfil</h3>
+        <p>CRUD em Node.js/Express com validação de regra de negócio replicada no back-end, não só na UI.</p>
+        <div class="project-link">Ver no GitHub →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Stack</div>
+      <h2>Habilidades técnicas</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Shopify</h4>
+        <div class="tag-row">
+          <span class="tag">Liquid</span>
+          <span class="tag">Checkout UI Extensions</span>
+          <span class="tag">Shopify Flow</span>
+          <span class="tag">Storefront API</span>
+          <span class="tag">Admin GraphQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Front-end</h4>
+        <div class="tag-row">
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">HTML5 / CSS3</span>
+          <span class="tag">WordPress</span>
+          <span class="tag">Performance web</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Back-end & Cloud</h4>
+        <div class="tag-row">
+          <span class="tag">Node.js</span>
+          <span class="tag">Cloudflare Workers</span>
+          <span class="tag">Firebase/Firestore</span>
+          <span class="tag">APIs REST</span>
+          <span class="tag">VPS / Nginx</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Automação & Integrações</h4>
+        <div class="tag-row">
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Bitrix24</span>
+          <span class="tag">Instagram Graph API</span>
+          <span class="tag">Klaviyo</span>
+          <span class="tag">GoAffPro</span>
+          <span class="tag">Tidio</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Infraestrutura & Segurança</h4>
+        <div class="tag-row">
+          <span class="tag">Docker</span>
+          <span class="tag">AWS</span>
+          <span class="tag">DigitalOcean</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Auditoria de APIs</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Negócio & Análise</h4>
+        <div class="tag-row">
+          <span class="tag">CRO</span>
+          <span class="tag">UX</span>
+          <span class="tag">Google Analytics</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">KPIs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <h2>Vamos conversar?</h2>
+    <p>E-commerce, Shopify e desenvolvimento fullstack.</p>
+    <div class="footer-actions">
+      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-email" href="mailto:jackevmanoel@icloud.com">E-mail</a>
+      <a class="btn btn-ghost" href="https://github.com/jackevmanoel/portifolio-tecnico" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-meta">São Paulo, Brasil</div>
+  </div>
+</footer>
+
+<script>
+  const professionSelect = document.getElementById('profession');
+  const specialtyWrap = document.getElementById('specialtyWrap');
+  const specialtyInput = document.getElementById('specialty');
+  const payloadPreview = document.getElementById('payloadPreview');
+  const demoNote = document.getElementById('demoNote');
+
+  const REQUIRES_SPECIALTY = ['developer', 'designer'];
+
+  function render() {
+    const profession = professionSelect.value;
+    const needsSpecialty = REQUIRES_SPECIALTY.includes(profession);
+
+    if (needsSpecialty) {
+      specialtyWrap.classList.add('open');
+    } else {
+      specialtyWrap.classList.remove('open');
+      specialtyInput.value = ''; // limpeza explícita de estado
+    }
+
+    const payload = {
+      profession: profession || null,
+      specialty: needsSpecialty ? (specialtyInput.value || null) : null,
+    };
+    payloadPreview.textContent = JSON.stringify(payload, null, 2);
+
+    if (!profession) {
+      demoNote.textContent = 'Escolha uma profissão ao lado para ver a regra em ação.';
+    } else if (needsSpecialty) {
+      demoNote.textContent = '"' + profession + '" exige especialidade — o campo foi liberado e o valor será enviado.';
+    } else {
+      demoNote.textContent = '"' + profession + '" não exige especialidade — o campo foi ocultado E o valor foi zerado no estado, não só escondido.';
+    }
+  }
+
+  professionSelect.addEventListener('change', render);
+  specialtyInput.addEventListener('input', render);
+  render();
+</script>
+
+</body>
+</html>
