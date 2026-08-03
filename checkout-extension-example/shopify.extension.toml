@@ -1,0 +1,10 @@
+api_version = "2025-01"
+
+[[extensions]]
+name = "profile-capture-example"
+handle = "profile-capture-example"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/Checkout.tsx"
+target = "purchase.checkout.block.render"

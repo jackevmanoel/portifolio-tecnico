@@ -1,0 +1,13 @@
+{
+  "name": "node-api-example",
+  "version": "1.0.0",
+  "description": "API REST de exemplo para CRUD de perfil de usuário",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
