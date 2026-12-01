@@ -390,6 +390,33 @@
     color: var(--slate);
   }
 
+  .career-highlight {
+    display: grid;
+    gap: 4px;
+    margin: 16px 0 12px;
+    padding: 14px 16px;
+    background: var(--paper-alt);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--pink);
+    border-radius: 10px;
+  }
+  .career-highlight strong {
+    color: var(--navy);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .career-highlight span {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .career-highlight span b { color: var(--pink); }
+  .career-highlight small { color: var(--slate); font-size: 12px; }
+  @media (max-width: 640px) {
+    .career-highlight span { font-size: 13px; }
+  }
+
   .project-subblock {
     margin-top: 20px;
     padding: 18px 20px;
@@ -1188,11 +1215,10 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div class="eyebrow">SHOPIFY · FULL STACK · INTEGRAÇÕES</div>
-    <h1>Desenvolvimento que conecta <span class="accent">e-commerce, dados e operação.</span></h1>
+    <h1>Desenvolvedora Full Stack Jr. <span class="accent">Shopify &amp; E-commerce.</span></h1>
     <p class="hero-sub">
-      Desenvolvedora Full Stack Jr. com experiência em Shopify, aplicações web,
-      APIs e automações. Atuo entre front-end, integrações e processos de e-commerce,
-      transformando necessidades operacionais em soluções digitais.
+      Desenvolvimento de aplicações web, lojas Shopify, integrações e automações.
+      Conecto tecnologia e operação para transformar necessidades de e-commerce em soluções digitais.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#projetos">Ver cases técnicos <span aria-hidden="true">↗</span></a>
@@ -1267,18 +1293,16 @@
       <div>
         <div class="timeline-role"><span>Desenvolvedora Full Stack Jr</span> · Smart GR</div>
         <p>
-          Atuação em desenvolvimento e evolução de soluções digitais para o ecossistema
-          de e-commerce, combinando Shopify, aplicações web, integrações, automação e
-          infraestrutura. Promovida de Analista de E-commerce Jr para Desenvolvedora
-          Full Stack Jr durante a experiência.
+          Atuação no desenvolvimento de soluções para e-commerce, combinando Shopify,
+          aplicações web, integrações, automação e infraestrutura.
         </p>
+        <div class="career-highlight" role="note" aria-label="Evolução profissional">
+          <strong>Evolução profissional</strong>
+          <span>Analista de E-commerce Jr. <b>→</b> Desenvolvedora Full Stack Jr.</span>
+          <small>Promoção durante a experiência</small>
+        </div>
         <div class="tag-row">
-          <span class="tag">Shopify Plus</span>
-          <span class="tag">Liquid</span>
-          <span class="tag">React</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">APIs</span>
+          <span class="tag">Shopify Plus</span><span class="tag">Liquid</span><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">APIs</span>
         </div>
 
         <div class="project-subblock">
@@ -1372,9 +1396,9 @@
         <div class="project-featured-kicker">Case de destaque · B2B</div>
         <h3>Portal do Revendedor</h3>
         <p class="project-featured-intro">
-          Desenvolvimento de um portal B2B para centralizar a experiência dos parceiros
-          comerciais em um ambiente exclusivo. A solução reúne autenticação por CNPJ,
-          catálogo conectado à Shopify e recursos para apoiar a rotina dos revendedores.
+          Portal B2B desenvolvido para centralizar a operação digital dos revendedores,
+          conectando catálogo, pedidos, conteúdos e comunicação em um ambiente autenticado.
+          A solução reúne autenticação por CNPJ e integração com a Shopify.
         </p>
         <div class="tag-row">
           <span class="tag">Firebase Authentication</span>
@@ -1691,80 +1715,42 @@
 
     <div class="skills-grid">
       <div class="skill-group skill-group-primary">
-        <h4>Shopify & E-commerce</h4>
+        <h4>Core · Shopify & E-commerce</h4>
         <div class="tag-row">
-          <span class="tag">Shopify Plus</span>
-          <span class="tag">Liquid</span>
-          <span class="tag">Checkout UI Extensions</span>
-          <span class="tag">Shopify Flow</span>
-          <span class="tag">Storefront API</span>
-          <span class="tag">Admin GraphQL</span>
-          <span class="tag">Core Web Vitals</span>
+          <span class="tag">Shopify Plus</span><span class="tag">Liquid</span><span class="tag">Checkout UI Extensions</span><span class="tag">Shopify Flow</span><span class="tag">Storefront API</span><span class="tag">Admin GraphQL</span><span class="tag">Core Web Vitals</span>
+        </div>
+      </div>
+      <div class="skill-group skill-group-primary">
+        <h4>Core · Desenvolvimento</h4>
+        <div class="tag-row">
+          <span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Front-end</h4>
+        <h4>Dados & Serviços</h4>
         <div class="tag-row">
-          <span class="tag">JavaScript</span>
-          <span class="tag">React</span>
-          <span class="tag">HTML5</span>
-          <span class="tag">CSS3</span>
-          <span class="tag">WordPress</span>
-          <span class="tag">UX / CRO</span>
-          <span class="tag">Performance Web</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h4>Back-end & APIs</h4>
-        <div class="tag-row">
-          <span class="tag">Node.js</span>
-          <span class="tag">APIs REST</span>
-          <span class="tag">Webhooks</span>
-          <span class="tag">Firebase</span>
-          <span class="tag">Firestore</span>
-          <span class="tag">Cloudflare Workers</span>
+          <span class="tag">Firebase</span><span class="tag">Firestore</span><span class="tag">Cloudflare Workers</span><span class="tag">Google Apps Script</span><span class="tag">SQLite</span><span class="tag">Redis</span>
         </div>
       </div>
       <div class="skill-group">
         <h4>Automação & Integrações</h4>
         <div class="tag-row">
-          <span class="tag">Google Apps Script</span>
-          <span class="tag">Bitrix24</span>
-          <span class="tag">Instagram Graph API</span>
-          <span class="tag">Pagar.me</span>
-          <span class="tag">Bling ERP</span>
-          <span class="tag">Klaviyo</span>
-          <span class="tag">GoAffPro</span>
-          <span class="tag">Tidio</span>
+          <span class="tag">Bitrix24</span><span class="tag">Instagram Graph API</span><span class="tag">Pagar.me</span><span class="tag">Bling ERP</span><span class="tag">Klaviyo</span><span class="tag">GoAffPro</span><span class="tag">Tidio</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Infraestrutura & DevOps</h4>
+        <h4>Infraestrutura</h4>
         <div class="tag-row">
-          <span class="tag">VPS</span>
-          <span class="tag">Nginx</span>
-          <span class="tag">Cloudflare</span>
-          <span class="tag">Docker</span>
-          <span class="tag">AWS</span>
-          <span class="tag">DigitalOcean</span>
-          <span class="tag">Redis</span>
-          <span class="tag">SQLite</span>
+          <span class="tag">Cloudflare</span><span class="tag">VPS</span><span class="tag">Nginx</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">DigitalOcean</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Dados & Performance</h4>
+        <h4>E-commerce · Analytics & UX</h4>
         <div class="tag-row">
-          <span class="tag">Google Analytics</span>
-          <span class="tag">Google Ads</span>
-          <span class="tag">KPIs</span>
-          <span class="tag">CRO</span>
-          <span class="tag">UX</span>
-          <span class="tag">Auditoria de APIs</span>
-          <span class="tag">Segurança Firebase</span>
+          <span class="tag">WordPress</span><span class="tag">Google Analytics</span><span class="tag">Google Ads</span><span class="tag">KPIs</span><span class="tag">CRO</span><span class="tag">UX</span><span class="tag">Performance Web</span><span class="tag">Auditoria de APIs</span><span class="tag">Segurança Firebase</span>
         </div>
       </div>
-    </div>
-  </div>
+    </div>  </div>
 </section>
 
 </main>
