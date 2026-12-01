@@ -90,6 +90,7 @@
     transition: color 0.15s ease;
   }
   .nav-links a:hover { color: var(--pink); }
+  nav, header, section, footer { scroll-margin-top: 84px; }
 
   /* ---------- HERO ---------- */
   header.hero {
@@ -1135,6 +1136,25 @@
   @media(max-width:760px){.architecture-board{grid-template-columns:1fr 1fr}.architecture-node:nth-child(2n):after{display:none}.case-review-grid,.lab-grid{grid-template-columns:1fr}}
   @media(max-width:480px){.architecture-board{grid-template-columns:1fr}.architecture-node:after{display:none}.strategic-lab{padding:18px}}
 
+
+  /* Ajustes finais de leitura, responsividade e acessibilidade */
+  @media (max-width: 640px) {
+    .wrap { padding-inline: 20px; }
+    header.hero { padding: 64px 0 52px; }
+    .hero-sub { font-size: 16px; }
+    .hero-actions .btn { justify-content: center; }
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+    .timeline-period { padding-top: 0; }
+    .project-featured-details { gap: 10px; }
+    .portal-case-extras { grid-template-columns: 1fr; }
+    .architecture-board { grid-template-columns: 1fr; }
+    .architecture-node { min-width: 0; }
+    .footer-actions .btn { flex: 1 1 140px; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
 </style>
 </head>
 <body>
@@ -1148,7 +1168,8 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="#demo">Como penso</a></li>
       <li><a href="#experiencia">Experiência</a></li>
-      <li><a href="#projetos">Projetos</a></li>\n      <li><a href="#arquitetura">Arquitetura</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#arquitetura">Arquitetura</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </div>
@@ -1156,16 +1177,16 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">DESENVOLVIMENTO · E-COMMERCE · AUTOMAÇÃO</div>
-    <h1>Transformo desafios digitais em <span class="accent">soluções que funcionam.</span></h1>
+    <div class="eyebrow">SHOPIFY · FULL STACK · INTEGRAÇÕES</div>
+    <h1>Desenvolvimento que conecta <span class="accent">e-commerce, dados e operação.</span></h1>
     <p class="hero-sub">
-      Desenvolvedora Full Stack Jr. com experiência prática em Shopify, integrações,
-      APIs e automações. Conecto tecnologia, experiência do usuário e operação para
-      construir soluções digitais mais eficientes.
+      Desenvolvedora Full Stack Jr. com experiência em Shopify, aplicações web,
+      APIs e automações. Atuo entre front-end, integrações e processos de e-commerce,
+      transformando necessidades operacionais em soluções digitais.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
-      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener">Vamos conversar</a>
+      <a class="btn btn-primary" href="#projetos">Ver cases técnicos <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener" >Contato profissional</a>
     </div>
     <div class="hero-stack" aria-label="Tecnologias principais">
       <span>Shopify</span><span>JavaScript</span><span>Liquid</span><span>React</span><span>Node.js</span><span>APIs</span>
@@ -1177,11 +1198,11 @@
   <div class="wrap">
     <div class="section-head">
       <div class="section-tag">Prova, não promessa</div>
-      <h2>Um bug real que eu já corrigi — rodando aqui</h2>
+      <h2>Uma regra de negócio aplicada na interface</h2>
       <p class="section-desc">
-        Em produção, um formulário de checkout guardava um campo de "especialidade"
-        mesmo depois do usuário trocar para uma profissão que não precisava dele.
-        Mexa nos campos abaixo e veja a mesma regra aplicada ao vivo.
+        Em um fluxo de checkout, um campo condicional pode continuar persistindo
+        mesmo depois de deixar de ser aplicável. Este protótipo demonstra a limpeza
+        do estado e do payload quando a profissão é alterada.
       </p>
     </div>
 
@@ -1282,36 +1303,7 @@
         </div>
 
 
-        <article class="firebase-case" aria-label="Case demonstrativo de arquitetura Firebase do Portal B2B">
-          <div class="firebase-case-head">
-            <div class="firebase-kicker">03 · Firebase & dados</div>
-            <h3>Portal B2B: autenticação e dados por parceiro</h3>
-            <p>Fluxo demonstrativo da arquitetura usada no portal: identificação do parceiro, autenticação, leitura do cadastro no Firestore e carregamento das áreas disponíveis conforme o contexto do cliente.</p>
-            <div class="firebase-tags"><span>Firebase Authentication</span><span>Firestore</span><span>Controle de acesso</span><span>Cloudflare Pages</span></div>
-          </div>
-          <div class="firebase-layout">
-            <div class="firebase-pane firebase-login">
-              <div class="firebase-pane-title">Simulador de acesso · Mock</div>
-              <label for="firebase-cnpj">CNPJ do parceiro</label><input id="firebase-cnpj" inputmode="numeric" value="12.345.678/0001-90" placeholder="Digite o CNPJ cadastrado">
-              <button id="firebase-auth-btn" type="button">Simular autenticação</button>
-              <div class="firebase-auth-result" id="firebase-auth-result" aria-live="polite">Aguardando identificação. Use o CNPJ de demonstração para visualizar o fluxo.</div>
-            </div>
-            <div class="firebase-pane">
-              <div class="firebase-pane-title">Fluxo de arquitetura</div>
-              <div class="firebase-flow"><div class="firebase-flow-step"><span class="firebase-flow-num">1</span><div><strong>Identificação</strong>Parceiro informa CNPJ</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">2</span><div><strong>Authentication</strong>Validação de identidade</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">3</span><div><strong>Firestore</strong>Consulta ao documento do cliente</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">4</span><div><strong>Portal</strong>Carrega catálogo, pedidos e conteúdos</div></div></div>
-            </div>
-          </div>
-          <pre class="firebase-schema" aria-label="Exemplo ilustrativo de estrutura Firestore">clientes/{cnpj}
-  ├── nome
-  ├── email
-  ├── ativo
-  └── permissoes
-      ├── catalogo
-      ├── pedidos
-      ├── cursos
-      └── materiais</pre>
-          <div class="firebase-note"><strong>Nota:</strong> interface e fluxo são uma simulação, não conectam ao Firebase nem validam dados reais. O diagrama de estrutura é ilustrativo para demonstrar organização de dados e separação entre autenticação e autorização.</div>
-        </article>
+        
         <div class="project-subblock">
           <div class="project-subblock-title">Integrações, automações & infraestrutura</div>
           <p>
@@ -1358,10 +1350,10 @@
 <section id="projetos">
   <div class="wrap">
     <div class="section-head">
-      <div class="section-tag">Projetos em destaque</div>
-      <h2>Construindo soluções de ponta a ponta</h2>
+      <div class="section-tag">Cases principais</div>
+      <h2>Da experiência à integração</h2>
       <p class="section-desc">
-        Cases reais e protótipos locais identificados com transparência, conectando interface, dados, integrações e operação.
+        Três cases principais: experiência B2B, performance de loja e integrações. Os simuladores técnicos complementam os projetos e indicam quando operam apenas localmente.
       </p>
     </div>
 
@@ -1629,6 +1621,37 @@
     </div>
   </div>
 </section>
+
+<article class="firebase-case" aria-label="Case demonstrativo de arquitetura Firebase do Portal B2B">
+          <div class="firebase-case-head">
+            <div class="firebase-kicker">Demonstração técnica · Firebase & dados</div>
+            <h3>Portal B2B: autenticação e dados por parceiro</h3>
+            <p>Fluxo demonstrativo da arquitetura usada no portal: identificação do parceiro, autenticação, leitura do cadastro no Firestore e carregamento das áreas disponíveis conforme o contexto do cliente.</p>
+            <div class="firebase-tags"><span>Firebase Authentication</span><span>Firestore</span><span>Controle de acesso</span><span>Cloudflare Pages</span></div>
+          </div>
+          <div class="firebase-layout">
+            <div class="firebase-pane firebase-login">
+              <div class="firebase-pane-title">Simulador de acesso · Mock</div>
+              <label for="firebase-cnpj">CNPJ do parceiro</label><input id="firebase-cnpj" inputmode="numeric" value="12.345.678/0001-90" placeholder="Digite o CNPJ cadastrado">
+              <button id="firebase-auth-btn" type="button">Simular autenticação</button>
+              <div class="firebase-auth-result" id="firebase-auth-result" aria-live="polite">Aguardando identificação. Use o CNPJ de demonstração para visualizar o fluxo.</div>
+            </div>
+            <div class="firebase-pane">
+              <div class="firebase-pane-title">Fluxo de arquitetura</div>
+              <div class="firebase-flow"><div class="firebase-flow-step"><span class="firebase-flow-num">1</span><div><strong>Identificação</strong>Parceiro informa CNPJ</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">2</span><div><strong>Authentication</strong>Validação de identidade</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">3</span><div><strong>Firestore</strong>Consulta ao documento do cliente</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">4</span><div><strong>Portal</strong>Carrega catálogo, pedidos e conteúdos</div></div></div>
+            </div>
+          </div>
+          <pre class="firebase-schema" aria-label="Exemplo ilustrativo de estrutura Firestore">clientes/{cnpj}
+  ├── nome
+  ├── email
+  ├── ativo
+  └── permissoes
+      ├── catalogo
+      ├── pedidos
+      ├── cursos
+      └── materiais</pre>
+          <div class="firebase-note"><strong>Nota:</strong> interface e fluxo são uma simulação, não conectam ao Firebase nem validam dados reais. O diagrama de estrutura é ilustrativo para demonstrar organização de dados e separação entre autenticação e autorização.</div>
+        </article>
 
 <section class="architecture-section" id="arquitetura">
   <div class="wrap">
