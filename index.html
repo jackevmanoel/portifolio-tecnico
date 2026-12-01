@@ -643,14 +643,156 @@
     color: var(--slate-light);
     font-family: Arial, Helvetica, sans-serif;
   }
+
+  /* ---------- MOBILE-FIRST REFINEMENT ---------- */
+  nav .nav-name { text-decoration: none; }
+  .nav-toggle {
+    display: none;
+    width: 42px; height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--navy);
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 5px;
+    cursor: pointer;
+  }
+  .nav-toggle span { width: 17px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease; }
+  .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+  @media (max-width: 640px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    nav .wrap { padding-top: 12px; padding-bottom: 12px; position: relative; min-height: 64px; }
+    .nav-name { font-size: 15px; }
+    .nav-toggle { display: flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px); left: 20px; right: 20px;
+      flex-direction: column; gap: 0;
+      padding: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(6,57,44,.12);
+      font-size: 15px;
+      z-index: 60;
+    }
+    .nav-links.is-open { display: flex; }
+    .nav-links a { display: block; padding: 13px 12px; border-radius: 10px; }
+    .nav-links a:hover, .nav-links a:focus-visible { background: var(--lavender-soft); color: var(--navy); }
+
+    header.hero { padding: 56px 0 44px; }
+    .eyebrow { font-size: 10.5px; letter-spacing: .04em; gap: 8px; margin-bottom: 18px; }
+    h1 { font-size: clamp(34px, 10vw, 43px); line-height: 1.04; letter-spacing: -.04em; }
+    .hero-sub { font-size: 16px; line-height: 1.55; margin-top: 18px; }
+    .hero-actions { margin-top: 26px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .hero-actions .btn { width: 100%; justify-content: center; min-height: 48px; }
+    .hero-stack { gap: 7px; margin-top: 22px; }
+    .hero-stack span { font-size: 11px; padding: 6px 10px; }
+
+    section { padding: 52px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-tag { font-size: 11px; }
+    h2 { font-size: 27px; line-height: 1.15; }
+    .section-desc { font-size: 14px; line-height: 1.6; }
+
+    .demo-card { padding: 20px; border-radius: 16px; gap: 22px; }
+    .demo-left h3 { font-size: 16px; }
+    .demo-left p { font-size: 13.5px; }
+    .demo-note { font-size: 12px; padding: 12px; }
+    .demo-right { min-width: 0; }
+    select, input[type="text"] { font-size: 16px; min-height: 48px; }
+    pre.payload { font-size: 11px; padding: 11px; overflow-wrap: anywhere; }
+
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
+    .timeline-period { font-size: 12px; }
+    .timeline-role { font-size: 16px; line-height: 1.4; }
+    .timeline-item p { font-size: 13.5px; line-height: 1.6; }
+    .tag-row { gap: 6px; }
+    .tag { font-size: 11px; padding: 4px 8px; }
+    .project-subblock { margin-top: 16px; padding: 15px; }
+    .project-subblock p { font-size: 13px; line-height: 1.6; }
+
+    .performance-case { margin: 26px 0 38px; padding: 19px; border-radius: 16px; }
+    .performance-case h3 { font-size: 21px; line-height: 1.25; }
+    .performance-case-intro { font-size: 13px; }
+    .performance-metrics { margin-top: 18px; }
+    .performance-metric { padding: 12px; }
+    .performance-metric-label { font-size: 10px; }
+    .performance-before { font-size: 14px; }
+    .performance-after { font-size: 21px; }
+    .performance-case-note { font-size: 10px; line-height: 1.5; }
+
+    .project-featured { padding: 18px; gap: 18px; border-radius: 16px; }
+    .project-featured-kicker { font-size: 9.5px; margin-bottom: 12px; }
+    .project-featured h3 { font-size: 23px; line-height: 1.2; }
+    .project-featured-intro { font-size: 13.5px; line-height: 1.6; }
+    .project-featured-details { gap: 9px; }
+    .project-featured-detail { padding: 13px; }
+    .project-featured-detail p { font-size: 12.5px; line-height: 1.55; }
+
+    .portal-preview-top { padding: 10px; font-size: 10px; flex-wrap: wrap; }
+    .portal-preview-status { font-size: 9px; }
+    .portal-preview-body { grid-template-columns: 1fr; }
+    .portal-preview-sidebar { border-right: 0; border-bottom: 1px solid #DCE6DF; padding: 8px; }
+    .portal-preview-nav { display: flex; overflow-x: auto; gap: 4px; white-space: nowrap; }
+    .portal-preview-nav span { padding: 7px 8px; }
+    .portal-preview-main { padding: 12px; }
+    .portal-preview-stats { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .portal-preview-stat { min-width: 0; }
+    .portal-preview-stat small { font-size: 8px; }
+    .portal-preview-stat strong { font-size: 13px; }
+    .portal-preview-lower { grid-template-columns: 1fr; }
+    .portal-preview-item { font-size: 10px; line-height: 1.4; }
+
+    .projects-grid { gap: 12px; }
+    .project-card { padding: 19px; border-radius: 14px; }
+    .project-num { margin-bottom: 9px; }
+    .project-card h3 { font-size: 16px; }
+    .project-card p { font-size: 13px; line-height: 1.6; }
+    .project-link { margin-top: 13px; }
+
+    .skills-grid { gap: 12px; }
+    .skill-group { padding: 16px; border-radius: 13px; }
+    .skill-group h4 { font-size: 11.5px; margin-bottom: 10px; }
+    .skill-group .tag-row { gap: 6px; }
+
+    footer { padding: 48px 0 36px; }
+    footer h2 { font-size: 27px; }
+    footer p { font-size: 14px; }
+    .footer-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .footer-actions .btn { width: 100%; justify-content: center; min-height: 48px; }
+    .footer-meta { margin-top: 32px; font-size: 11px; }
+  }
+
+  @media (max-width: 380px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    nav .nav-links { left: 16px; right: 16px; }
+    h1 { font-size: 33px; }
+    .hero-stack span { font-size: 10px; }
+    .project-featured { padding: 15px; }
+    .performance-case { padding: 16px; }
+    .portal-preview-stats { gap: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <div class="nav-name">Jackeliny Vieira</div>
-    <ul class="nav-links">
+    <a class="nav-name" href="#top" aria-label="Voltar ao início">Jackeliny Vieira</a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#demo">Como penso</a></li>
       <li><a href="#experiencia">Experiência</a></li>
       <li><a href="#projetos">Projetos</a></li>
@@ -659,7 +801,7 @@
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div class="eyebrow">DESENVOLVIMENTO · E-COMMERCE · AUTOMAÇÃO</div>
     <h1>Transformo desafios digitais em <span class="accent">soluções que funcionam.</span></h1>
@@ -1098,6 +1240,35 @@
   professionSelect.addEventListener('change', render);
   specialtyInput.addEventListener('input', render);
   render();
+
+  // Navegação mobile acessível
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  function closeMobileNav() {
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Abrir menu');
+    navLinks.classList.remove('is-open');
+  }
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Abrir menu' : 'Fechar menu');
+    navLinks.classList.toggle('is-open', !isOpen);
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileNav));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMobileNav();
+  });
+  document.addEventListener('click', event => {
+    if (!navLinks.contains(event.target) && !navToggle.contains(event.target)) closeMobileNav();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 640) closeMobileNav();
+  });
+
 </script>
 
 </body>
