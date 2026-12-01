@@ -886,6 +886,64 @@
     .portal-feature-list > div { padding: 11px; }
   }
 
+
+  /* ---------- CHECKOUT EXTENSION CASE ---------- */
+  .checkout-showcase {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(20px,4vw,36px);
+    padding:clamp(20px,3vw,32px);
+    margin:0 0 22px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:0 14px 36px rgba(18,61,50,.05);
+    overflow:hidden;
+  }
+  .checkout-showcase-kicker {
+    display:inline-flex;
+    padding:7px 10px;
+    border-radius:999px;
+    background:var(--paper-alt);
+    color:var(--navy);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .checkout-showcase h3 { font-size:clamp(23px,3vw,30px); line-height:1.12; margin:16px 0 12px; color:var(--ink); }
+  .checkout-showcase-copy>p { font-size:14px; line-height:1.65; color:var(--slate); }
+  .checkout-showcase-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:17px; }
+  .checkout-showcase-tags span { border:1px solid var(--line); background:var(--paper); color:var(--slate); border-radius:999px; padding:6px 9px; font-size:10px; font-weight:700; }
+  .checkout-showcase-insight { margin-top:20px; padding:16px; border-left:3px solid var(--pink); border-radius:0 12px 12px 0; background:#F6F2FC; }
+  .checkout-showcase-insight>span { display:block; color:#6E5A96; font-size:9px; font-weight:800; letter-spacing:.09em; margin-bottom:7px; }
+  .checkout-showcase-insight strong { color:var(--navy); font-size:14px; }
+  .checkout-showcase-insight p { color:var(--slate); font-size:12px; line-height:1.55; margin-top:5px; }
+  .checkout-showcase-link { display:inline-flex; margin-top:18px; color:var(--navy); font-size:13px; font-weight:800; text-decoration:none; }
+  .checkout-showcase-link:hover { color:#8D72C4; }
+  .checkout-demo { align-self:center; border:1px solid #E2E7E2; border-radius:17px; background:#F8F9F7; overflow:hidden; box-shadow:0 16px 35px rgba(18,61,50,.08); }
+  .checkout-demo-top { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 15px; background:var(--navy); color:white; font-size:9px; font-weight:800; letter-spacing:.08em; }
+  .checkout-demo-live { color:#DCE9E1; }
+  .checkout-demo-content { padding:19px; }
+  .checkout-demo-label { font-size:14px; font-weight:800; color:var(--ink); margin-bottom:14px; }
+  .checkout-demo label { color:#5D6B62; display:block; font-size:10px; letter-spacing:.03em; margin:0 0 6px; text-transform:none; }
+  .checkout-demo select,.checkout-demo input { width:100%; background:white; color:var(--ink); border:1px solid #D5DFD8; border-radius:9px; min-height:43px; padding:10px 12px; font-size:13px; appearance:auto; margin-bottom:12px; }
+  .checkout-demo select option { color:var(--ink); background:white; }
+  .checkout-demo-conditional { display:none; }
+  .checkout-demo-conditional.is-visible { display:block; animation:checkoutReveal .2s ease; }
+  @keyframes checkoutReveal { from {opacity:0;transform:translateY(-4px)} to {opacity:1;transform:translateY(0)} }
+  .checkout-demo-state { background:#123D32; border-radius:11px; padding:12px; color:white; margin-top:3px; }
+  .checkout-demo-state-head { display:flex; justify-content:space-between; gap:6px; color:#C7D8CE; font-size:8px; font-weight:800; letter-spacing:.06em; }
+  .checkout-demo-state-head #checkout-state-status { color:#D8C8F8; }
+  #checkout-state-payload { color:#D8C8F8; white-space:pre-wrap; overflow-wrap:anywhere; font-size:10px; line-height:1.6; margin-top:9px; }
+  .checkout-demo-hint { color:var(--slate); font-size:10px; line-height:1.5; margin-top:10px; min-height:30px; }
+  @media(max-width:720px) {
+    .checkout-showcase { grid-template-columns:1fr; gap:20px; padding:18px; border-radius:17px; }
+    .checkout-showcase h3 { font-size:24px; }
+    .checkout-demo-content { padding:15px; }
+    .checkout-showcase-link { margin-top:14px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1200,12 +1258,45 @@
     </div>
 
     <div class="projects-grid">
-      <a class="project-card" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/checkout-extension-example" target="_blank" rel="noopener">
-        <div class="project-num">01</div>
-        <h3>Checkout UI Extension</h3>
-        <p>Extensão de checkout Shopify em React com campo condicional e limpeza explícita de estado ao trocar de opção.</p>
-        <div class="project-link">Ver no GitHub →</div>
-      </a>
+      <article class="checkout-showcase">
+        <div class="checkout-showcase-copy">
+          <div class="checkout-showcase-kicker">01 · Shopify Checkout</div>
+          <h3>Checkout UI Extension</h3>
+          <p>Campo de perfil condicional no checkout. A especialidade aparece apenas para profissões que exigem essa informação, e o atributo é limpo quando a condição deixa de existir.</p>
+          <div class="checkout-showcase-tags">
+            <span>React</span><span>Shopify UI Extensions</span><span>Order Attributes</span><span>State Management</span>
+          </div>
+          <div class="checkout-showcase-insight">
+            <span>DECISÃO TÉCNICA</span>
+            <strong>Não basta esconder o campo.</strong>
+            <p>Ao trocar a profissão, a extensão limpa o estado local e atualiza o atributo persistido no checkout para evitar dados antigos no pedido.</p>
+          </div>
+          <a class="checkout-showcase-link" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/checkout-extension-example" target="_blank" rel="noopener">Explorar código no GitHub ↗</a>
+        </div>
+        <div class="checkout-demo">
+          <div class="checkout-demo-top"><span>CHECKOUT · DEMO</span><span class="checkout-demo-live">● INTERATIVO</span></div>
+          <div class="checkout-demo-content">
+            <div class="checkout-demo-label">Sobre você</div>
+            <label for="checkout-profession">Profissão</label>
+            <select id="checkout-profession">
+              <option value="">Selecione</option>
+              <option value="designer">Designer</option>
+              <option value="developer">Desenvolvedor(a)</option>
+              <option value="marketing">Marketing</option>
+              <option value="other">Outro</option>
+            </select>
+            <div id="checkout-specialty-wrap" class="checkout-demo-conditional">
+              <label for="checkout-specialty">Especialidade</label>
+              <input id="checkout-specialty" type="text" placeholder="Ex.: Front-end, UX, UI...">
+            </div>
+            <div class="checkout-demo-state">
+              <div class="checkout-demo-state-head"><span>ATRIBUTOS DO PEDIDO</span><span id="checkout-state-status">Aguardando</span></div>
+              <pre id="checkout-state-payload">{ "profession": null, "specialty": null }</pre>
+            </div>
+            <p class="checkout-demo-hint" id="checkout-demo-hint">Escolha uma profissão para testar a regra condicional.</p>
+          </div>
+        </div>
+      </article>
 
       <a class="project-card" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/cloudflare-worker-example" target="_blank" rel="noopener">
         <div class="project-num">02</div>
@@ -1392,6 +1483,33 @@
   window.addEventListener('resize', () => {
     if (window.innerWidth > 640) closeMobileNav();
   });
+
+
+  // Demonstração visual do Checkout UI Extension (simulação de atributos)
+  const checkoutProfession = document.getElementById('checkout-profession');
+  const checkoutSpecialty = document.getElementById('checkout-specialty');
+  const checkoutSpecialtyWrap = document.getElementById('checkout-specialty-wrap');
+  const checkoutPayload = document.getElementById('checkout-state-payload');
+  const checkoutHint = document.getElementById('checkout-demo-hint');
+  const checkoutStatus = document.getElementById('checkout-state-status');
+  const checkoutRequires = ['designer', 'developer'];
+  function renderCheckoutDemo() {
+    const profession = checkoutProfession.value || null;
+    const requires = checkoutRequires.includes(profession);
+    if (!requires) checkoutSpecialty.value = '';
+    checkoutSpecialtyWrap.classList.toggle('is-visible', requires);
+    const payload = { profession, specialty: requires ? (checkoutSpecialty.value || null) : null };
+    checkoutPayload.textContent = JSON.stringify(payload, null, 2);
+    checkoutStatus.textContent = profession ? 'Atualizado' : 'Aguardando';
+    checkoutHint.textContent = !profession
+      ? 'Escolha uma profissão para testar a regra condicional.'
+      : requires
+        ? 'Esta profissão exige especialidade. O campo aparece e o atributo acompanha o valor.'
+        : 'Esta profissão não exige especialidade. O campo some e o valor anterior é limpo.';
+  }
+  checkoutProfession.addEventListener('change', renderCheckoutDemo);
+  checkoutSpecialty.addEventListener('input', renderCheckoutDemo);
+  renderCheckoutDemo();
 
 </script>
 
