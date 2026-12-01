@@ -6,20 +6,23 @@
 <title>Jackeliny Vieira — E-commerce & FullStack Jr</title>
 <style>
   :root {
-    --navy: #2B2E33;
-    --navy-deep: #1E2024;
-    --ink: #16181C;
-    --pink: #4A4F57;
-    --paper: #F7F8FA;
-    --paper-alt: #EFF2F6;
-    --slate: #5B6472;
-    --slate-light: #8993A3;
-    --line: #DFE3E9;
+    --navy: #06392C;
+    --navy-deep: #042A20;
+    --ink: #14251E;
+    --pink: #CDB9FF;
+    --paper: #F7F7F2;
+    --paper-alt: #E8F0EB;
+    --slate: #52645B;
+    --slate-light: #819187;
+    --line: #D7E2DA;
     --white: #FFFFFF;
-    --whatsapp: #25D366;
-    --whatsapp-dark: #1DA851;
-    --black: #16181C;
-    --radius: 14px;
+    --whatsapp: #E6FF3A;
+    --whatsapp-dark: #CDB9FF;
+    --black: #06392C;
+    --volt: #E6FF3A;
+    --green-mid: #185B47;
+    --lavender-soft: #EAE2FF;
+    --radius: 16px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,7 +43,7 @@
     font-family: Arial, Helvetica, sans-serif;
   }
 
-  ::selection { background: var(--pink); color: white; }
+  ::selection { background: var(--pink); color: var(--navy); }
 
   :focus-visible {
     outline: 2px solid var(--pink);
@@ -58,7 +61,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(247, 248, 250, 0.85);
+    background: rgba(247, 247, 242, 0.88);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
@@ -168,7 +171,7 @@
     color: white;
   }
   .btn-whatsapp:hover {
-    background: var(--whatsapp-dark);
+    background: var(--whatsapp-dark);\n    color: var(--navy);
     transform: translateY(-1px);
   }
   .btn-email {
@@ -176,7 +179,7 @@
     color: white;
   }
   .btn-email:hover {
-    background: #303338;
+    background: #185B47;
     transform: translateY(-1px);
   }
 
@@ -207,7 +210,7 @@
 
   /* ---------- DEMO (signature element) ---------- */
   .demo-card {
-    background: var(--ink);
+    background: var(--navy);
     border-radius: var(--radius);
     padding: 36px;
     color: white;
@@ -225,17 +228,17 @@
   }
   .demo-left p {
     font-size: 14px;
-    color: #B9C1CE;
+    color: #D4E2DA;
     line-height: 1.65;
   }
   .demo-note {
     margin-top: 18px;
     padding: 14px 16px;
     background: rgba(255,255,255,0.06);
-    border-left: 2px solid var(--pink);
+    border-left: 2px solid var(--volt);
     border-radius: 6px;
     font-size: 13px;
-    color: #E4E8EE;
+    color: #EAF2EC;
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
     min-height: 68px;
@@ -246,7 +249,7 @@
     display: block;
     font-size: 12.5px;
     font-family: Arial, Helvetica, sans-serif;
-    color: #8993A3;
+    color: #A6B7AC;
     margin-bottom: 8px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -271,7 +274,7 @@
     background: var(--white);
   }
   select:focus, input:focus {
-    border-color: rgba(255,255,255,0.35);
+    border-color: rgba(205,185,255,0.55);
     outline: none;
   }
   .field-conditional {
@@ -298,7 +301,7 @@
     padding: 12px 14px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12.5px;
-    color: #9FD8B8;
+    color: var(--volt);
     white-space: pre-wrap;
     word-break: break-all;
   }
