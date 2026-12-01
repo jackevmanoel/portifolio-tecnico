@@ -613,6 +613,30 @@
   .api-response { background:var(--navy-deep); color:#D8C8F8; border-radius:9px; padding:13px; min-height:190px; overflow:auto; font:12px/1.55 monospace; white-space:pre-wrap; word-break:break-word; }
   .api-business-rule { margin:0 22px 22px; padding:14px 16px; border-left:3px solid var(--pink); background:var(--lavender-soft); border-radius:0 10px 10px 0; color:var(--ink); font-size:12.5px; line-height:1.6; }
   @media(max-width:680px){ .api-playground{grid-template-columns:1fr;padding:14px;} .api-case-head{padding:21px;} .api-business-rule{margin:0 14px 14px;} .api-response{min-height:150px;} }
+
+  /* ---------- FIREBASE PORTAL CASE ---------- */
+  .firebase-case{margin:26px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white);}
+  .firebase-case-head{padding:25px;background:linear-gradient(135deg,#123D32,#092D24);color:#fff;}
+  .firebase-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#D8C8F8;}
+  .firebase-case-head h3{margin-top:8px;font-size:clamp(20px,3vw,27px);line-height:1.2;}
+  .firebase-case-head p{margin-top:9px;font-size:13.5px;line-height:1.65;color:#D4E2DA;max-width:680px;}
+  .firebase-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+  .firebase-tags span{font-size:10.5px;padding:5px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);}
+  .firebase-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px;}
+  .firebase-pane{border:1px solid var(--line);border-radius:12px;background:#F8FAF8;padding:16px;min-width:0;}
+  .firebase-pane-title{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--slate-light);text-transform:uppercase;margin-bottom:12px;}
+  .firebase-login label{font-size:10px;color:var(--slate);margin-bottom:6px;display:block;}
+  .firebase-login input{width:100%;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:11px;font-size:13px;margin-bottom:10px;}
+  .firebase-login button{width:100%;border:0;border-radius:8px;padding:11px;background:var(--navy);color:white;font-weight:800;cursor:pointer;}
+  .firebase-login button:hover{background:var(--pink);color:var(--navy);}
+  .firebase-auth-result{font-size:11px;line-height:1.55;margin-top:10px;padding:10px;border-radius:8px;background:var(--paper-alt);color:var(--ink);min-height:44px;}
+  .firebase-flow{display:grid;gap:8px;}
+  .firebase-flow-step{display:flex;align-items:center;gap:10px;padding:10px;background:white;border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--slate);}
+  .firebase-flow-step strong{color:var(--navy);display:block;font-size:11px;}
+  .firebase-flow-num{width:23px;height:23px;border-radius:7px;background:var(--lavender-soft);color:var(--navy);display:grid;place-items:center;font-weight:900;flex-shrink:0;}
+  .firebase-schema{margin:0 20px 20px;border-radius:11px;background:var(--navy-deep);color:#D8C8F8;padding:14px;overflow:auto;font:11px/1.55 monospace;white-space:pre;}
+  .firebase-note{margin:0 20px 20px;padding:12px 14px;border-left:3px solid var(--pink);background:var(--lavender-soft);border-radius:0 9px 9px 0;color:var(--ink);font-size:11.5px;line-height:1.6;}
+  @media(max-width:680px){.firebase-layout{grid-template-columns:1fr;padding:14px;}.firebase-case-head{padding:21px;}.firebase-schema,.firebase-note{margin-left:14px;margin-right:14px;margin-bottom:14px;}}
   /* ---------- SKILLS ---------- */
   .skills-grid {
     display: grid;
@@ -1148,6 +1172,37 @@
           </div>
         </div>
 
+
+        <article class="firebase-case" aria-label="Case demonstrativo de arquitetura Firebase do Portal B2B">
+          <div class="firebase-case-head">
+            <div class="firebase-kicker">03 · Firebase & dados</div>
+            <h3>Portal B2B: autenticação e dados por parceiro</h3>
+            <p>Fluxo demonstrativo da arquitetura usada no portal: identificação do parceiro, autenticação, leitura do cadastro no Firestore e carregamento das áreas disponíveis conforme o contexto do cliente.</p>
+            <div class="firebase-tags"><span>Firebase Authentication</span><span>Firestore</span><span>Controle de acesso</span><span>Cloudflare Pages</span></div>
+          </div>
+          <div class="firebase-layout">
+            <div class="firebase-pane firebase-login">
+              <div class="firebase-pane-title">Simulador de acesso · Mock</div>
+              <label for="firebase-cnpj">CNPJ do parceiro</label><input id="firebase-cnpj" inputmode="numeric" value="12.345.678/0001-90" placeholder="Digite o CNPJ cadastrado">
+              <button id="firebase-auth-btn" type="button">Simular autenticação</button>
+              <div class="firebase-auth-result" id="firebase-auth-result" aria-live="polite">Aguardando identificação. Use o CNPJ de demonstração para visualizar o fluxo.</div>
+            </div>
+            <div class="firebase-pane">
+              <div class="firebase-pane-title">Fluxo de arquitetura</div>
+              <div class="firebase-flow"><div class="firebase-flow-step"><span class="firebase-flow-num">1</span><div><strong>Identificação</strong>Parceiro informa CNPJ</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">2</span><div><strong>Authentication</strong>Validação de identidade</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">3</span><div><strong>Firestore</strong>Consulta ao documento do cliente</div></div><div class="firebase-flow-step"><span class="firebase-flow-num">4</span><div><strong>Portal</strong>Carrega catálogo, pedidos e conteúdos</div></div></div>
+            </div>
+          </div>
+          <pre class="firebase-schema" aria-label="Exemplo ilustrativo de estrutura Firestore">clientes/{cnpj}
+  ├── nome
+  ├── email
+  ├── ativo
+  └── permissoes
+      ├── catalogo
+      ├── pedidos
+      ├── cursos
+      └── materiais</pre>
+          <div class="firebase-note"><strong>Nota:</strong> interface e fluxo são uma simulação, não conectam ao Firebase nem validam dados reais. O diagrama de estrutura é ilustrativo para demonstrar organização de dados e separação entre autenticação e autorização.</div>
+        </article>
         <div class="project-subblock">
           <div class="project-subblock-title">Integrações, automações & infraestrutura</div>
           <p>
@@ -1607,6 +1662,20 @@
     }
     professionEl.addEventListener('change',syncSpecialty); methodEl.addEventListener('change',()=>{hintEl.textContent=methodEl.value==='GET'||methodEl.value==='DELETE'?'Esta operação usa o ID para localizar um perfil.':'Envie o payload para testar validação e normalização no servidor.';});
     runEl.addEventListener('click',run); syncSpecialty();
+  })();
+
+  // Firebase portal demo: mock local, sem conexão ao Firebase.
+  (() => {
+    const cnpjInput=document.getElementById('firebase-cnpj');
+    const button=document.getElementById('firebase-auth-btn');
+    const result=document.getElementById('firebase-auth-result');
+    const demoCnpj='12345678000190';
+    button.addEventListener('click',()=>{
+      const normalized=(cnpjInput.value||'').replace(/\\D/g,'');
+      if(!normalized){result.textContent='Informe um CNPJ para iniciar a simulação.';return;}
+      if(normalized===demoCnpj){result.textContent='✓ Parceiro de demonstração identificado. Fluxo ilustrativo: autenticação concluída → consulta ao documento clientes/'+normalized+' → permissões carregadas → acesso ao portal liberado.';}
+      else {result.textContent='Acesso não encontrado na base fictícia desta demo. No fluxo real, a identidade e o cadastro seriam verificados pelos serviços conectados.';}
+    });
   })();
   // Navegação mobile acessível
   const navToggle = document.querySelector('.nav-toggle');
