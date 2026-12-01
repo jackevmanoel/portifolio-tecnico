@@ -793,6 +793,99 @@
   .btn-ghost { background: var(--paper); color: var(--navy); border-color: var(--line); }
   .btn-ghost:hover { background: var(--paper-alt); color: var(--navy); border-color: var(--green-mid); }
 
+
+  /* ---------- B2B CASE SHOWCASE ---------- */
+  .project-featured {
+    grid-template-columns: 1fr;
+    background: var(--white);
+    border-color: var(--line);
+    gap: 24px;
+    padding: clamp(18px, 3vw, 32px);
+  }
+  .project-featured-intro { max-width: 720px; }
+  .portal-preview {
+    margin-top: 24px;
+    background: #F6F8F5;
+    border-color: #D5DFD8;
+    box-shadow: 0 18px 44px rgba(18,61,50,.09);
+  }
+  .portal-preview-top {
+    background: #123D32;
+    padding: 15px 18px;
+  }
+  .portal-preview-sidebar { background: #E4EDE7; }
+  .portal-preview-nav span.active { background: #FFFFFF; color: #123D32; }
+  .portal-preview-dot { background: #D8C8F8; }
+  .portal-case-extras {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 18px;
+    margin-top: 4px;
+  }
+  .portal-case-block {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .portal-case-label {
+    color: var(--slate-light);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 14px;
+  }
+  .portal-feature-list { display: grid; gap: 10px; }
+  .portal-feature-list > div {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 2px 10px;
+    padding: 12px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+  .portal-feature-list span {
+    grid-row: span 2;
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    padding-top: 2px;
+  }
+  .portal-feature-list strong { font-size: 13px; color: var(--ink); }
+  .portal-feature-list small { font-size: 11px; line-height: 1.45; color: var(--slate); }
+  .portal-architecture {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .portal-architecture-node {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 2px 9px;
+  }
+  .portal-architecture-node > span {
+    grid-row: span 2;
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .portal-architecture-node strong { color: var(--navy); font-size: 13px; }
+  .portal-architecture-node small { color: var(--slate); font-size: 11px; }
+  .portal-architecture-shopify { background: #E4EDE7; border-color: #C6D8CC; }
+  .portal-architecture-connector { text-align: center; color: var(--slate-light); font-weight: 800; line-height: 1; }
+  @media (max-width: 720px) {
+    .portal-case-extras { grid-template-columns: 1fr; }
+    .portal-case-block { padding: 15px; }
+    .portal-feature-list > div { padding: 11px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1046,6 +1139,27 @@
         <div class="project-featured-detail">
           <strong>Integração</strong>
           <p>Conexão com o ecossistema Shopify e estrutura de dados/autenticação usando Firebase.</p>
+        </div>
+      </div>
+      <div class="portal-case-extras">
+        <div class="portal-case-block">
+          <div class="portal-case-label">Funcionalidades</div>
+          <div class="portal-feature-list">
+            <div><span>01</span><strong>Acesso por CNPJ</strong><small>Autenticação e acesso controlado para parceiros</small></div>
+            <div><span>02</span><strong>Catálogo & pedidos</strong><small>Produtos conectados ao ecossistema Shopify</small></div>
+            <div><span>03</span><strong>Central do parceiro</strong><small>Cursos, materiais e comunicados em um só lugar</small></div>
+            <div><span>04</span><strong>Experiência individual</strong><small>Landing pages e conteúdo direcionado para parceiros</small></div>
+          </div>
+        </div>
+        <div class="portal-case-block">
+          <div class="portal-case-label">Arquitetura da solução</div>
+          <div class="portal-architecture" aria-label="Cloudflare Pages para interface, Firebase para autenticação e dados, Shopify Storefront API para catálogo">
+            <div class="portal-architecture-node"><span>01</span><strong>Cloudflare Pages</strong><small>Interface web</small></div>
+            <div class="portal-architecture-connector">↕</div>
+            <div class="portal-architecture-node"><span>02</span><strong>Firebase</strong><small>Autenticação · Firestore</small></div>
+            <div class="portal-architecture-connector">↕</div>
+            <div class="portal-architecture-node portal-architecture-shopify"><span>03</span><strong>Shopify Storefront API</strong><small>Catálogo e dados de e-commerce</small></div>
+          </div>
         </div>
       </div>
     </article>
