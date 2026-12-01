@@ -395,6 +395,47 @@
   .project-subblock .tag-row { margin-top: 10px; }
 
   /* ---------- PROJECTS ---------- */
+  .performance-case {
+    margin: 34px 0 54px;
+    padding: 28px;
+    border-radius: 18px;
+    background: var(--navy);
+    color: white;
+    overflow: hidden;
+    position: relative;
+  }
+  .performance-case::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: var(--volt);
+    opacity: 0.06;
+    right: -70px;
+    top: -90px;
+    pointer-events: none;
+  }
+  .performance-case-header { max-width: 680px; position: relative; z-index: 1; }
+  .performance-kicker { color: var(--volt); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .performance-case h3 { font-size: clamp(20px, 3vw, 27px); line-height: 1.2; margin-top: 9px; }
+  .performance-case-intro { color: #D4E2DA; font-size: 14px; line-height: 1.65; margin-top: 10px; }
+  .performance-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; position: relative; z-index: 1; }
+  .performance-metric { padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); }
+  .performance-metric-label { font-size: 11px; color: #C6D7CE; }
+  .performance-metric-values { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .performance-before { font-size: 16px; color: #A8B9AF; text-decoration: line-through; }
+  .performance-arrow { color: var(--volt); font-weight: 800; }
+  .performance-after { font-size: clamp(20px, 3vw, 27px); color: var(--volt); font-weight: 800; }
+  .performance-metric-foot { font-size: 10px; color: #C6D7CE; margin-top: 7px; }
+  .performance-case-note { margin-top: 14px; font-size: 11px; color: #B9CBC1; }
+  @media (max-width: 600px) {
+    .performance-case { padding: 20px; }
+    .performance-metrics { grid-template-columns: 1fr; gap: 8px; }
+    .performance-metric { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .performance-metric-values { margin-top: 0; }
+    .performance-metric-foot { display: none; }
+  }
   .portal-preview {
     margin-top: 28px;
     border: 1px solid rgba(6,57,44,0.12);
@@ -828,6 +869,32 @@
           <p>Conexão com o ecossistema Shopify e estrutura de dados/autenticação usando Firebase.</p>
         </div>
       </div>
+    </article>
+
+    <article class="performance-case">
+      <div class="performance-case-header">
+        <div class="performance-kicker">Case · Performance Shopify Plus</div>
+        <h3>Menos espera. Mais fluidez na experiência de compra.</h3>
+        <p class="performance-case-intro">
+          Otimização de performance com foco nos Core Web Vitals, reduzindo tempos de carregamento,
+          melhorando a resposta às interações e estabilizando a experiência visual em dispositivos móveis.
+        </p>
+      </div>
+      <div class="performance-metrics" aria-label="Indicadores de performance antes e depois">
+        <div class="performance-metric">
+          <div><div class="performance-metric-label">LCP · Carregamento</div><div class="performance-metric-foot">Largest Contentful Paint</div></div>
+          <div class="performance-metric-values"><span class="performance-before">4,6s</span><span class="performance-arrow">→</span><strong class="performance-after">0,9s</strong></div>
+        </div>
+        <div class="performance-metric">
+          <div><div class="performance-metric-label">INP · Interatividade</div><div class="performance-metric-foot">Interaction to Next Paint</div></div>
+          <div class="performance-metric-values"><span class="performance-before">467ms</span><span class="performance-arrow">→</span><strong class="performance-after">187ms</strong></div>
+        </div>
+        <div class="performance-metric">
+          <div><div class="performance-metric-label">CLS · Estabilidade visual</div><div class="performance-metric-foot">Cumulative Layout Shift</div></div>
+          <div class="performance-metric-values"><span class="performance-before">0,75</span><span class="performance-arrow">→</span><strong class="performance-after">0,10</strong></div>
+        </div>
+      </div>
+      <p class="performance-case-note">Resultados informados do projeto. Métricas exibidas como antes e depois.</p>
     </article>
 
     <div class="section-head" style="margin-top: 58px;">
