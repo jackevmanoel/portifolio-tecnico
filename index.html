@@ -588,6 +588,31 @@
   }
   .project-card:hover .project-link { color: var(--pink); }
 
+
+  /* ---------- API REST INTERACTIVE CASE ---------- */
+  .api-case { margin: 34px 0 28px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--white); }
+  .api-case-head { padding:26px; background:linear-gradient(135deg,var(--navy),var(--navy-deep)); color:white; }
+  .api-case-kicker { color:var(--volt); font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+  .api-case-head h3 { margin-top:8px; font-size:clamp(21px,3vw,28px); line-height:1.2; }
+  .api-case-head p { margin-top:10px; max-width:700px; color:#D4E2DA; font-size:14px; line-height:1.65; }
+  .api-case-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+  .api-case-tags span { border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); border-radius:99px; padding:5px 9px; font-size:11px; color:#EDF4EF; }
+  .api-playground { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; padding:22px; }
+  .api-panel { min-width:0; border:1px solid var(--line); border-radius:13px; padding:16px; background:#F9FBF9; }
+  .api-panel-title { font-size:11px; color:var(--slate-light); font-weight:800; letter-spacing:.07em; text-transform:uppercase; margin-bottom:13px; }
+  .api-control { margin-bottom:12px; }
+  .api-control label { color:var(--slate); font-size:10px; margin-bottom:6px; }
+  .api-control input,.api-control select { background:white; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 11px; font-size:13px; width:100%; }
+  .api-control select option { color:var(--ink); background:white; }
+  .api-controls-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .api-run { width:100%; border:0; border-radius:9px; background:var(--navy); color:white; font-weight:800; padding:12px; cursor:pointer; transition:transform .15s,background .15s; }
+  .api-run:hover { background:var(--pink); color:var(--navy); transform:translateY(-1px); }
+  .api-hint { color:var(--slate); font-size:11px; margin-top:9px; line-height:1.5; }
+  .api-response-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+  .api-status { border-radius:99px; padding:5px 9px; background:var(--paper-alt); color:var(--navy); font-size:10px; font-weight:800; }
+  .api-response { background:var(--navy-deep); color:#D8C8F8; border-radius:9px; padding:13px; min-height:190px; overflow:auto; font:12px/1.55 monospace; white-space:pre-wrap; word-break:break-word; }
+  .api-business-rule { margin:0 22px 22px; padding:14px 16px; border-left:3px solid var(--pink); background:var(--lavender-soft); border-radius:0 10px 10px 0; color:var(--ink); font-size:12.5px; line-height:1.6; }
+  @media(max-width:680px){ .api-playground{grid-template-columns:1fr;padding:14px;} .api-case-head{padding:21px;} .api-business-rule{margin:0 14px 14px;} .api-response{min-height:150px;} }
   /* ---------- SKILLS ---------- */
   .skills-grid {
     display: grid;
@@ -1357,6 +1382,39 @@
       </div>
     </article>
 
+
+    <article class="api-case" aria-label="Demonstração interativa da API REST">
+      <div class="api-case-head">
+        <div class="api-case-kicker">Backend · REST API · Demo interativa</div>
+        <h3>CRUD de perfil com regra de negócio no servidor</h3>
+        <p>Explore operações de leitura, criação, atualização e remoção. A demonstração reproduz as respostas e validações da API Node.js/Express, sem enviar requisições a um servidor real.</p>
+        <div class="api-case-tags"><span>Node.js</span><span>Express</span><span>REST</span><span>Payload validation</span><span>JSON file storage</span></div>
+      </div>
+      <div class="api-playground">
+        <div class="api-panel">
+          <div class="api-panel-title">Request builder</div>
+          <div class="api-controls-row">
+            <div class="api-control"><label for="api-method">Método</label><select id="api-method"><option>GET</option><option selected>POST</option><option>PUT</option><option>DELETE</option></select></div>
+            <div class="api-control"><label for="api-profile-id">ID do perfil</label><input id="api-profile-id" value="demo-profile-01"></div>
+          </div>
+          <div class="api-control"><label for="api-name">Nome</label><input id="api-name" value="Ana"></div>
+          <div class="api-controls-row">
+            <div class="api-control"><label for="api-profession">Profissão</label><select id="api-profession"><option value="developer" selected>Developer</option><option value="designer">Designer</option><option value="marketing">Marketing</option><option value="other">Other</option></select></div>
+            <div class="api-control" id="api-specialty-wrap"><label for="api-specialty">Especialidade</label><input id="api-specialty" value="Backend"></div>
+          </div>
+          <button class="api-run" type="button" id="api-run">Executar request ↗</button>
+          <p class="api-hint" id="api-hint">Simulação local no navegador. Alterne método e dados para observar status e validações.</p>
+        </div>
+        <div class="api-panel">
+          <div class="api-response-head"><div class="api-panel-title" style="margin:0">Response</div><span class="api-status" id="api-status">200 OK</span></div>
+          <pre class="api-response" id="api-response" aria-live="polite">{
+  "message": "Pronto para executar",
+  "simulation": true
+}</pre>
+        </div>
+      </div>
+      <div class="api-business-rule"><strong>Regra de negócio:</strong> <code>specialty</code> só é mantida para <code>designer</code> e <code>developer</code>. Mesmo que o cliente envie um valor indevido, o backend normaliza o payload e persiste <code>null</code> para outras profissões. A demo permite testar essa limpeza.</div>
+    </article>
       <a class="project-card" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/node-api-example" target="_blank" rel="noopener">
         <div class="project-num">03</div>
         <h3>API REST — Perfil</h3>
@@ -1508,6 +1566,48 @@
   specialtyInput.addEventListener('input', render);
   render();
 
+
+  // API REST showcase: simulador de respostas/validações, sem chamadas externas.
+  (() => {
+    const methodEl = document.getElementById('api-method');
+    const idEl = document.getElementById('api-profile-id');
+    const nameEl = document.getElementById('api-name');
+    const professionEl = document.getElementById('api-profession');
+    const specialtyEl = document.getElementById('api-specialty');
+    const specialtyWrap = document.getElementById('api-specialty-wrap');
+    const runEl = document.getElementById('api-run');
+    const statusEl = document.getElementById('api-status');
+    const responseEl = document.getElementById('api-response');
+    const hintEl = document.getElementById('api-hint');
+    const profiles = {'demo-profile-01': {id:'demo-profile-01',name:'Ana',profession:'developer',specialty:'Backend',createdAt:'2026-08-03T17:12:38.994Z'}};
+    const requiresSpecialty = ['designer','developer'];
+    function syncSpecialty(){ const required=requiresSpecialty.includes(professionEl.value); specialtyWrap.style.display=required?'block':'none'; if(!required) specialtyEl.value=''; }
+    function respond(status,label,data){ statusEl.textContent=status+' '+label; responseEl.textContent=JSON.stringify(data,null,2); }
+    function run(){
+      const method=methodEl.value, id=idEl.value.trim(), body={name:nameEl.value.trim(),profession:professionEl.value,specialty:specialtyEl.value.trim()||null};
+      if(method==='GET'){
+        if(!id || !profiles[id]) return respond(404,'Not Found',{error:'Perfil não encontrado'});
+        return respond(200,'OK',profiles[id]);
+      }
+      if(method==='DELETE'){
+        if(!id || !profiles[id]) return respond(404,'Not Found',{error:'Perfil não encontrado'});
+        delete profiles[id]; return respond(204,'No Content',{message:'Perfil removido (resposta 204 sem body na API real)',simulation:true});
+      }
+      if(!body.name) return respond(422,'Unprocessable Entity',{error:"Campo 'name' é obrigatório"});
+      if(!body.profession) return respond(422,'Unprocessable Entity',{error:"Campo 'profession' é obrigatório"});
+      body.specialty=requiresSpecialty.includes(body.profession)?body.specialty:null;
+      if(method==='POST'){
+        const newId=id||'profile-'+Math.random().toString(36).slice(2,8);
+        const created={id:newId,...body,createdAt:new Date().toISOString()}; profiles[newId]=created; idEl.value=newId; return respond(201,'Created',created);
+      }
+      if(method==='PUT'){
+        if(!id || !profiles[id]) return respond(404,'Not Found',{error:'Perfil não encontrado'});
+        const updated={...profiles[id],...body,updatedAt:new Date().toISOString()}; profiles[id]=updated; return respond(200,'OK',updated);
+      }
+    }
+    professionEl.addEventListener('change',syncSpecialty); methodEl.addEventListener('change',()=>{hintEl.textContent=methodEl.value==='GET'||methodEl.value==='DELETE'?'Esta operação usa o ID para localizar um perfil.':'Envie o payload para testar validação e normalização no servidor.';});
+    runEl.addEventListener('click',run); syncSpecialty();
+  })();
   // Navegação mobile acessível
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
