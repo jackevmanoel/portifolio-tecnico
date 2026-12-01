@@ -1176,6 +1176,14 @@
   .lab-accordion[open] .accordion-indicator{transform:rotate(45deg)}
   .lab-accordion .strategic-lab{margin:0 0 20px;padding:18px;border:0;background:transparent}
   @media(max-width:480px){.lab-accordion{padding:0 14px}.lab-accordion summary{padding:16px 0}}
+
+  .project-accordion{margin:18px 0;border:1px solid var(--line);border-radius:16px;background:var(--white);overflow:hidden}
+  .project-accordion summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 19px;color:var(--navy);font-weight:750;cursor:pointer;list-style:none}
+  .project-accordion summary::-webkit-details-marker{display:none}
+  .project-accordion summary span{font-size:22px;color:var(--pink);transition:transform .2s}
+  .project-accordion[open] summary span{transform:rotate(45deg)}
+  .project-accordion>article{margin:0!important;border-radius:0!important}
+  .project-accordion[open] summary{border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1488,7 +1496,8 @@
     </article>
 
 
-    <article class="sync-case" aria-label="Demonstração de sincronização de pedidos Shopify">
+    <details class="project-accordion"><summary>Sincronização de pedidos · Demo<span aria-hidden="true">+</span></summary>
+<article class="sync-case" aria-label="Demonstração de sincronização de pedidos Shopify">
       <div class="sync-case-copy">
         <div class="sync-kicker">04 · Integração & automação</div>
         <h3>Sincronização de pedidos Shopify para uma base operacional</h3>
@@ -1503,9 +1512,11 @@
         <div class="sync-demo-form"><label for="sync-order">Pedido de exemplo</label><select id="sync-order"><option value="1001">#1001 · Pago</option><option value="1002">#1002 · Pago</option><option value="1003">#1003 · Dados incompletos</option></select><label for="sync-destination">Destino</label><select id="sync-destination"><option>Firestore</option><option>Google Sheets</option></select><div class="sync-actions"><button id="sync-run" type="button">Processar pedido ↗</button><button id="sync-retry" type="button" class="sync-secondary">Simular retry</button></div><div id="sync-result" class="sync-result" aria-live="polite">Aguardando processamento. Execute o mesmo pedido novamente para testar o controle de duplicidade.</div><div class="sync-log"><small>LOG DE EXECUÇÃO</small><pre id="sync-log">[idle] Aguardando evento de pedido…</pre></div><div class="sync-output"><small>REGISTRO SIMULADO</small><pre id="sync-output">{ "status": "idle" }</pre></div></div>
       </div>
     </article>
+</details>
 
 
-    <article class="ops-dashboard-case" aria-label="Dashboard de automação operacional">
+    <details class="project-accordion"><summary>Dashboard de automações · Demo<span aria-hidden="true">+</span></summary>
+<article class="ops-dashboard-case" aria-label="Dashboard de automação operacional">
       <div class="ops-dashboard-intro">
         <div class="ops-kicker">05 · Observabilidade & operação</div>
         <h3>Dashboard de automações</h3>
@@ -1527,6 +1538,7 @@
         <div class="ops-dash-footer"><span id="ops-feedback">Dados de demonstração</span><button id="ops-retry-failed" type="button">Reprocessar falhas ↻</button></div>
       </div>
     </article>
+</details>
 
     <div class="section-head" style="margin-top: 58px;">
       <div class="section-tag">Código aberto</div>
@@ -1538,7 +1550,8 @@
     </div>
 
     <div class="projects-grid">
-      <article class="checkout-showcase">
+      <details class="project-accordion"><summary>Checkout UI Extension · Demo<span aria-hidden="true">+</span></summary>
+<article class="checkout-showcase">
         <div class="checkout-showcase-copy">
           <div class="checkout-showcase-kicker">01 · Shopify Checkout</div>
           <h3>Checkout UI Extension</h3>
@@ -1577,8 +1590,10 @@
           </div>
         </div>
       </article>
+</details>
 
-    <article class="worker-showcase">
+    <details class="project-accordion"><summary>Webhook · Simulador<span aria-hidden="true">+</span></summary>
+<article class="worker-showcase">
       <div class="worker-showcase-copy">
         <div class="worker-kicker">02 · Edge automation</div>
         <h3>Webhook inteligente para captura e distribuição de leads</h3>
@@ -1603,9 +1618,11 @@
         </div>
       </div>
     </article>
+</details>
 
 
-    <article class="api-case" aria-label="Demonstração interativa da API REST">
+    <details class="project-accordion"><summary>API REST · Playground<span aria-hidden="true">+</span></summary>
+<article class="api-case" aria-label="Demonstração interativa da API REST">
       <div class="api-case-head">
         <div class="api-case-kicker">Backend · REST API · Demo interativa</div>
         <h3>CRUD de perfil com regra de negócio no servidor</h3>
@@ -1637,6 +1654,7 @@
       </div>
       <div class="api-business-rule"><strong>Regra de negócio:</strong> <code>specialty</code> só é mantida para <code>designer</code> e <code>developer</code>. Mesmo que o cliente envie um valor indevido, o backend normaliza o payload e persiste <code>null</code> para outras profissões. A demo permite testar essa limpeza.</div>
     </article>
+</details>
       <a class="project-card" href="https://github.com/jackevmanoel/portifolio-tecnico/tree/main/node-api-example" target="_blank" rel="noopener">
         <div class="project-num">03</div>
         <h3>API REST — Perfil</h3>
@@ -1647,6 +1665,7 @@
   </div>
 </section>
 
+<details class="project-accordion"><summary>Portal Firebase · Simulador<span aria-hidden="true">+</span></summary>
 <article class="firebase-case" aria-label="Case demonstrativo de arquitetura Firebase do Portal B2B">
           <div class="firebase-case-head">
             <div class="firebase-kicker">Demonstração técnica · Firebase & dados</div>
@@ -1677,6 +1696,7 @@
       └── materiais</pre>
           <div class="firebase-note"><strong>Nota:</strong> interface e fluxo são uma simulação, não conectam ao Firebase nem validam dados reais. O diagrama de estrutura é ilustrativo para demonstrar organização de dados e separação entre autenticação e autorização.</div>
         </article>
+</details>
 
 <section class="architecture-section" id="arquitetura">
   <div class="wrap">
