@@ -395,6 +395,44 @@
   .project-subblock .tag-row { margin-top: 10px; }
 
   /* ---------- PROJECTS ---------- */
+  .portal-preview {
+    margin-top: 28px;
+    border: 1px solid rgba(6,57,44,0.12);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #F8FAF8;
+    box-shadow: 0 16px 40px rgba(6,57,44,0.08);
+  }
+  .portal-preview-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 16px; background:var(--navy); color:white; font-size:12px; }
+  .portal-preview-brand { font-weight:800; letter-spacing:0.02em; }
+  .portal-preview-status { padding:5px 9px; border-radius:999px; background:rgba(230,255,58,0.14); color:var(--volt); font-size:10px; font-weight:700; }
+  .portal-preview-body { display:grid; grid-template-columns:145px 1fr; min-height:240px; }
+  .portal-preview-sidebar { padding:16px 10px; background:#EAF1EC; border-right:1px solid #DCE6DF; }
+  .portal-preview-nav { display:grid; gap:5px; font-size:10px; color:#597066; }
+  .portal-preview-nav span { padding:8px 9px; border-radius:7px; }
+  .portal-preview-nav span.active { background:white; color:var(--navy); font-weight:700; }
+  .portal-preview-main { padding:18px; min-width:0; }
+  .portal-preview-greeting { font-size:13px; font-weight:800; color:var(--navy); }
+  .portal-preview-caption { font-size:10px; color:#718178; margin-top:3px; }
+  .portal-preview-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+  .portal-preview-stat { padding:10px; background:white; border:1px solid #E0E8E2; border-radius:9px; }
+  .portal-preview-stat small { display:block; font-size:9px; color:#74847A; }
+  .portal-preview-stat strong { display:block; font-size:15px; margin-top:4px; color:var(--navy); }
+  .portal-preview-lower { display:grid; grid-template-columns:1.1fr 0.9fr; gap:9px; margin-top:10px; }
+  .portal-preview-panel { padding:11px; background:white; border:1px solid #E0E8E2; border-radius:9px; }
+  .portal-preview-panel strong { font-size:10px; color:var(--navy); }
+  .portal-preview-item { display:flex; align-items:center; gap:7px; margin-top:9px; font-size:9px; color:#64766B; }
+  .portal-preview-dot { width:7px; height:7px; border-radius:50%; background:var(--volt); flex:0 0 auto; }
+  @media (max-width:540px) {
+    .portal-preview-body { grid-template-columns:82px 1fr; }
+    .portal-preview-sidebar { padding:12px 6px; }
+    .portal-preview-nav span { padding:7px 5px; font-size:9px; }
+    .portal-preview-main { padding:12px; }
+    .portal-preview-stats { gap:5px; }
+    .portal-preview-stat { padding:7px; }
+    .portal-preview-stat strong { font-size:12px; }
+    .portal-preview-lower { grid-template-columns:1fr; }
+  }
   .project-featured {
     margin-bottom: 28px;
     padding: 30px;
@@ -750,6 +788,32 @@
           <span class="tag">Cloudflare Pages</span>
         </div>
       </div>
+        <div class="portal-preview" aria-label="Prévia visual ilustrativa do portal B2B">
+          <div class="portal-preview-top">
+            <span class="portal-preview-brand">PORTAL PARCEIRO</span>
+            <span class="portal-preview-status">● Ambiente demonstrativo</span>
+          </div>
+          <div class="portal-preview-body">
+            <aside class="portal-preview-sidebar">
+              <div class="portal-preview-nav">
+                <span class="active">⌂ Visão geral</span><span>▦ Catálogo</span><span>▤ Meus pedidos</span><span>◉ Comunicados</span><span>▧ Materiais</span>
+              </div>
+            </aside>
+            <div class="portal-preview-main">
+              <div class="portal-preview-greeting">Olá, Parceiro 👋</div>
+              <div class="portal-preview-caption">Acompanhe sua operação em um só lugar.</div>
+              <div class="portal-preview-stats">
+                <div class="portal-preview-stat"><small>Pedidos</small><strong>08</strong></div>
+                <div class="portal-preview-stat"><small>Catálogo</small><strong>120+</strong></div>
+                <div class="portal-preview-stat"><small>Materiais</small><strong>24</strong></div>
+              </div>
+              <div class="portal-preview-lower">
+                <div class="portal-preview-panel"><strong>Atalhos</strong><div class="portal-preview-item"><i class="portal-preview-dot"></i> Acessar catálogo</div><div class="portal-preview-item"><i class="portal-preview-dot"></i> Consultar pedidos</div></div>
+                <div class="portal-preview-panel"><strong>Comunicados</strong><div class="portal-preview-item"><i class="portal-preview-dot"></i> Novidades para parceiros</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       <div class="project-featured-details">
         <div class="project-featured-detail">
           <strong>Desafio</strong>
