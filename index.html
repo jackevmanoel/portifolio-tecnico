@@ -1166,6 +1166,16 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
+
+  .lab-accordion{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:0 20px;margin:28px 0}
+  .lab-accordion summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer}
+  .lab-accordion summary::-webkit-details-marker{display:none}
+  .lab-accordion summary strong{display:block;color:var(--navy);font-size:18px;margin-top:5px}
+  .lab-accordion summary small{display:block;color:var(--slate);font-size:13px;margin-top:5px}
+  .accordion-indicator{font-size:24px;color:var(--pink);transition:transform .2s}
+  .lab-accordion[open] .accordion-indicator{transform:rotate(45deg)}
+  .lab-accordion .strategic-lab{margin:0 0 20px;padding:18px;border:0;background:transparent}
+  @media(max-width:480px){.lab-accordion{padding:0 14px}.lab-accordion summary{padding:16px 0}}
 </style>
 </head>
 <body>
@@ -1178,10 +1188,10 @@
       <span></span><span></span>
     </button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#demo">Como penso</a></li>
+      <li><a href="#demo">Demo</a></li>
       <li><a href="#experiencia">Experiência</a></li>
       <li><a href="#projetos">Projetos</a></li>
-      <li><a href="#arquitetura">Arquitetura</a></li>
+      <li><a href="#arquitetura">Fluxo</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </div>
@@ -1368,7 +1378,7 @@
       <div class="section-tag">Cases principais</div>
       <h2>Da experiência à integração</h2>
       <p class="section-desc">
-        Três cases principais: experiência B2B, performance de loja e integrações. Os simuladores técnicos complementam os projetos e indicam quando operam apenas localmente.
+        Projetos de e-commerce, performance e integração. As demos sinalizam quando são simulações locais.
       </p>
     </div>
 
@@ -1673,7 +1683,7 @@
     <div class="section-head">
       <div class="section-tag">Visão de arquitetura</div>
       <h2>Como conecto as peças</h2>
-      <p class="section-desc">Um recorte da forma como penso soluções: entrada de eventos, validação, processamento, persistência e observabilidade. Diagrama conceitual baseado em projetos e padrões que já explorei, não representa uma única aplicação em produção.</p>
+      <p class="section-desc">Fluxo conceitual de integração, não uma única aplicação em produção.</p>
     </div>
     <div class="architecture-board" role="list" aria-label="Fluxo conceitual de integração">
       <div class="architecture-node" role="listitem"><small>01 · Entrada</small><strong>Shopify / Form / Webhook</strong><p>Eventos e dados de origem, com payload definido.</p></div>
@@ -1682,30 +1692,24 @@
       <div class="architecture-node" role="listitem"><small>04 · Persistência</small><strong>Firestore / KV / Sheets</strong><p>Destino adequado ao fluxo e às necessidades operacionais.</p></div>
       <div class="architecture-node" role="listitem"><small>05 · Operação</small><strong>Logs e status</strong><p>Registra resultado, falha e possibilidade de retry.</p></div>
     </div>
-    <p class="architecture-caption">Princípios que aparecem nos cases: dados normalizados, validação antes da persistência, idempotência, tratamento explícito de falhas e feedback para operação.</p>
+    <p class="architecture-caption">Validação · normalização · idempotência · tratamento de falhas · observabilidade.</p>
   </div>
 </section>
 
-<section id="revisao-cases">
+<section id="experimentos">
   <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">Leitura técnica dos cases</div>
-      <h2>Problema, decisão e limite de cada solução</h2>
-      <p class="section-desc">Uma visão mais aprofundada dos projetos, deixando explícito o que foi desenvolvido, o princípio técnico demonstrado e o que está em modo ilustrativo neste portfólio.</p>
-    </div>
-    <div class="case-review-grid">
-      <article class="case-review"><span class="case-label">Case · Portal B2B</span><h3>Experiência + acesso por parceiro</h3><p>Organiza uma jornada de revenda em um ambiente próprio, com identificação, catálogo e recursos operacionais.</p><ul><li>Separação entre autenticação, dados do cliente e conteúdo.</li><li>Shopify como fonte do catálogo; Firestore para dados complementares.</li><li>Escopo demonstrativo no portfólio, sem credenciais ou ambiente conectado.</li></ul></article>
-      <article class="case-review"><span class="case-label">Case · Performance</span><h3>Redução de fricção na loja</h3><p>O case apresenta indicadores reportados de evolução em Core Web Vitals e descreve a otimização como trabalho orientado a UX.</p><ul><li>LCP: 4,6s → 0,9s.</li><li>INP: 467ms → 187ms.</li><li>CLS: 0,75 → 0,10.</li><li>Resultados identificados como métricas reportadas do projeto.</li></ul></article>
-      <article class="case-review"><span class="case-label">Case · Checkout / API</span><h3>Regra de negócio fora da camada visual</h3><p>O checkout condicional e o CRUD reforçam que validação e limpeza de estado precisam acontecer no fluxo de dados, não apenas na interface.</p><ul><li>Estado condicional com remoção de valor antigo.</li><li>Validação e normalização no servidor.</li><li>Respostas HTTP e payloads reproduzidos em simuladores.</li></ul></article>
-      <article class="case-review"><span class="case-label">Case · Automação</span><h3>Fluxos previsíveis e recuperáveis</h3><p>Webhook, sincronização e dashboard demonstram conceitos de operação de integração.</p><ul><li>Idempotência para evitar duplicidade.</li><li>Registro de status e falhas.</li><li>Retry manual e processamento ilustrativo.</li><li>Não conectado a serviços externos nesta página.</li></ul></article>
-    </div>
-    <div class="strategic-lab" id="laboratorios">
+    <details class="lab-accordion">
+      <summary>
+        <span><span class="section-tag">Extras interativos</span><strong>Experimentos técnicos</strong><small>Dois protótipos locais para explorar resiliência e diagnóstico de catálogo.</small></span>
+        <span class="accordion-indicator" aria-hidden="true">+</span>
+      </summary>
+      <div class="strategic-lab" id="laboratorios">
       <div class="strategic-lab-head"><div class="section-tag">Explorações estratégicas</div><h3>Do conceito ao fluxo operacional</h3><p>Dois pequenos laboratórios adicionados para demonstrar raciocínio sobre integrações e operação de catálogo. Ambos são protótipos locais, sem API real, banco persistente ou uso de IA externa.</p></div>
       <div class="lab-grid">
         <article class="lab-card"><h4>01 · Resiliência de integração</h4><p>Simule o recebimento de um evento, escolha seu cenário e veja como o fluxo trata sucesso, falha temporária, payload inválido e duplicidade.</p><div class="lab-controls"><select id="resilience-scenario" aria-label="Cenário"><option value="ok">Sucesso</option><option value="temporary">Falha temporária</option><option value="invalid">Payload inválido</option><option value="duplicate">Evento duplicado</option></select><button class="lab-btn" id="resilience-run" type="button">Executar fluxo</button></div><pre class="lab-output" id="resilience-output" aria-live="polite">Aguardando cenário…</pre><div class="lab-note">Simulação: retry, idempotência e validação representados localmente.</div></article>
         <article class="lab-card"><h4>02 · Diagnóstico de catálogo</h4><p>Uma regra de análise de catálogo identifica campos ausentes e sugere prioridades de melhoria para produto e SEO. Não utiliza IA real.</p><div class="lab-controls"><input id="catalog-name" aria-label="Nome do produto" value="Sérum facial hidratante"><select id="catalog-image" aria-label="Imagem"><option value="yes">Imagem presente</option><option value="no">Sem imagem</option></select><select id="catalog-description" aria-label="Descrição"><option value="short">Descrição curta</option><option value="complete">Descrição completa</option><option value="empty">Sem descrição</option></select><button class="lab-btn" id="catalog-run" type="button">Analisar</button></div><pre class="lab-output" id="catalog-output" aria-live="polite">Preencha o cenário e clique em Analisar.</pre><div class="lab-note">Protótipo de regras locais, apresentado como conceito de automação para e-commerce.</div></article>
       </div>
-    </div>
+    </details>
   </div>
 </section>
 
