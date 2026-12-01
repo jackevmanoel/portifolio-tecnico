@@ -1104,6 +1104,37 @@
   .ops-dash-footer span{font-size:9px;color:var(--slate);}
   @media(max-width:760px){.ops-dashboard-case{grid-template-columns:1fr;padding:18px;gap:18px}.ops-metrics{grid-template-columns:repeat(2,1fr)}.ops-dash-toolbar{flex-wrap:wrap}.ops-dash-toolbar label{width:100%}.ops-dash-footer{flex-direction:column;align-items:stretch}.ops-dash-footer button{width:100%}}
 
+
+  /* ---------- PORTFOLIO REVIEW: CASE DETAILS + ARCHITECTURE ---------- */
+  .architecture-section{background:var(--paper-alt)}
+  .architecture-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+  .architecture-node{position:relative;padding:17px 15px;background:#fff;border:1px solid var(--line);border-radius:13px;min-height:115px}
+  .architecture-node small{display:block;color:var(--slate-light);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .architecture-node strong{display:block;margin-top:8px;color:var(--navy);font-size:15px}
+  .architecture-node p{margin-top:6px;color:var(--slate);font-size:12px;line-height:1.5}
+  .architecture-node:after{content:'→';position:absolute;right:-13px;top:42%;z-index:2;color:var(--pink);font-weight:900}
+  .architecture-node:nth-child(4n):after,.architecture-node:last-child:after{display:none}
+  .architecture-caption{margin-top:15px;color:var(--slate);font-size:12px}
+  .case-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+  .case-review{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px}
+  .case-review .case-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-light)}
+  .case-review h3{font-size:16px;color:var(--navy);margin:8px 0}
+  .case-review p{font-size:13px;color:var(--slate);line-height:1.6}
+  .case-review ul{margin:10px 0 0 17px;color:var(--slate);font-size:12.5px;line-height:1.65}
+  .strategic-lab{margin-top:42px;padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#fff,var(--paper-alt))}
+  .strategic-lab-head{max-width:720px}.strategic-lab-head .section-tag{color:var(--slate-light)}
+  .strategic-lab-head h3{font-size:clamp(21px,3vw,27px);color:var(--navy);margin-top:8px}
+  .strategic-lab-head p{margin-top:9px;color:var(--slate);font-size:14px;line-height:1.6}
+  .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .lab-card{border:1px solid var(--line);border-radius:13px;background:#fff;padding:18px;min-width:0}
+  .lab-card h4{font-size:15px;color:var(--navy)}.lab-card>p{font-size:12.5px;color:var(--slate);margin:7px 0 13px;line-height:1.55}
+  .lab-controls{display:flex;gap:8px;flex-wrap:wrap}.lab-controls select,.lab-controls input{min-width:0;flex:1;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px}
+  .lab-btn{border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;padding:10px 13px;cursor:pointer}.lab-btn:hover{background:var(--pink);color:var(--navy)}
+  .lab-output{margin-top:12px;padding:12px;border-radius:9px;background:var(--navy-deep);color:var(--volt);font:11.5px/1.55 monospace;white-space:pre-wrap;min-height:95px;overflow-wrap:anywhere}
+  .lab-note{font-size:10.5px;color:var(--slate-light);margin-top:8px}
+  @media(max-width:760px){.architecture-board{grid-template-columns:1fr 1fr}.architecture-node:nth-child(2n):after{display:none}.case-review-grid,.lab-grid{grid-template-columns:1fr}}
+  @media(max-width:480px){.architecture-board{grid-template-columns:1fr}.architecture-node:after{display:none}.strategic-lab{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -1117,7 +1148,7 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="#demo">Como penso</a></li>
       <li><a href="#experiencia">Experiência</a></li>
-      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#projetos">Projetos</a></li>\n      <li><a href="#arquitetura">Arquitetura</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </div>
@@ -1330,7 +1361,7 @@
       <div class="section-tag">Projetos em destaque</div>
       <h2>Construindo soluções de ponta a ponta</h2>
       <p class="section-desc">
-        Projetos que conectam interface, dados, integrações e necessidades reais da operação.
+        Cases reais e protótipos locais identificados com transparência, conectando interface, dados, integrações e operação.
       </p>
     </div>
 
@@ -1978,7 +2009,23 @@
     filterEl.addEventListener('change',render);render();
   })();
 
-</script>
+
+  // Strategic labs: local simulations only, no external calls or persistence.
+  (() => {
+    const scenario=document.getElementById('resilience-scenario'); const run=document.getElementById('resilience-run'); const out=document.getElementById('resilience-output');
+    if(!scenario||!run||!out)return;
+    run.addEventListener('click',()=>{
+      const key='evt:order:1042'; const val=scenario.value; let steps=[]; let result;
+      if(val==='ok'){steps=['Evento recebido','Payload validado','Chave idempotente calculada: '+key,'Destino respondeu 200','Registro concluído'];result={status:'success',attempts:1,stored:true};}
+      else if(val==='temporary'){steps=['Evento recebido','Payload validado','Tentativa 1: timeout','Retry com backoff simulado','Tentativa 2: resposta 200','Registro concluído'];result={status:'recovered',attempts:2,retry:true};}
+      else if(val==='invalid'){steps=['Evento recebido','Validação interrompeu o fluxo','Campo obrigatório ausente: customer.email','Nenhuma gravação executada'];result={status:'validation_error',http:422,stored:false};}
+      else{steps=['Evento recebido','Chave idempotente calculada: '+key,'Chave já registrada','Evento descartado sem nova gravação'];result={status:'duplicate',ignored:true,stored:false};}
+      out.textContent=steps.map((x,i)=>(i+1)+'. '+x).join('\\n')+'\\n\\n'+JSON.stringify(result,null,2);
+    });
+    const catRun=document.getElementById('catalog-run'),catOut=document.getElementById('catalog-output');
+    catRun?.addEventListener('click',()=>{const name=document.getElementById('catalog-name').value.trim();const image=document.getElementById('catalog-image').value;const desc=document.getElementById('catalog-description').value;const issues=[];if(!name)issues.push('Nome do produto ausente');if(image==='no')issues.push('Adicionar imagem principal');if(desc==='empty')issues.push('Criar descrição');if(desc==='short')issues.push('Expandir descrição com benefícios, uso e informações relevantes');const priority=issues.length?'Revisar '+issues.length+' item(ns)':'Cadastro básico consistente';catOut.textContent=JSON.stringify({product:name||null,checklist:{image:image==='yes',description:desc==='complete'},status:priority,recommendations:issues.length?issues:['Revisar SEO, atributos e consistência visual antes da publicação']},null,2);});
+  })();
+\n</script>
 
 </body>
 </html>
