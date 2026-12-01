@@ -183,6 +183,28 @@
     transform: translateY(-1px);
   }
 
+  .hero-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 28px;
+  }
+  .hero-stack span {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.72);
+    color: var(--slate);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .hero-stack span:nth-child(3n) {
+    background: var(--lavender-soft);
+    border-color: transparent;
+    color: var(--navy);
+  }
+
   /* ---------- SECTION SHELL ---------- */
   section { padding: 76px 0; border-bottom: 1px solid var(--line); }
   section:last-of-type { border-bottom: none; }
@@ -487,16 +509,19 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">e-commerce · desenvolvimento · automação</div>
-    <h1>Resolvo o problema de <span class="accent">negócio</span> e escrevo o código que o resolve.</h1>
+    <div class="eyebrow">DESENVOLVIMENTO · E-COMMERCE · AUTOMAÇÃO</div>
+    <h1>Transformo desafios digitais em <span class="accent">soluções que funcionam.</span></h1>
     <p class="hero-sub">
-      Analista de E-commerce e Desenvolvedora FullStack Jr. Trabalho na fronteira entre
-      UX/CRO e engenharia — Shopify, APIs, automações — porque entendo os dois lados
-      da mesma decisão.
+      Desenvolvedora Full Stack Jr. com experiência prática em Shopify, integrações,
+      APIs e automações. Conecto tecnologia, experiência do usuário e operação para
+      construir soluções digitais mais eficientes.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#projetos">Ver projetos</a>
-      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener">Falar comigo</a>
+      <a class="btn btn-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener">Vamos conversar</a>
+    </div>
+    <div class="hero-stack" aria-label="Tecnologias principais">
+      <span>Shopify</span><span>JavaScript</span><span>Liquid</span><span>React</span><span>Node.js</span><span>APIs</span>
     </div>
   </div>
 </header>
