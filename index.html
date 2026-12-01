@@ -1026,6 +1026,41 @@
   #worker-team-list span.active { background:var(--pink); color:var(--navy); font-weight:800; }
   @media(max-width:720px) { .worker-showcase { grid-template-columns:1fr; padding:18px; border-radius:17px; } .worker-flow { gap:3px; } .worker-flow>div { padding:7px 4px; font-size:9px; } .worker-flow strong { font-size:7px; } }
 
+
+  /* ---------- SHOPIFY ORDER SYNC SHOWCASE ---------- */
+  .sync-case{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(140deg,#fff 0%,#EEF4EF 100%);}
+  .sync-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--slate-light);font-weight:700;margin-bottom:12px;}
+  .sync-case h3{font-size:clamp(22px,3vw,29px);line-height:1.15;letter-spacing:-.025em;margin-bottom:13px;}
+  .sync-case-copy>p{color:var(--slate);font-size:14px;line-height:1.65;}
+  .sync-tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0;}
+  .sync-tags span{font-size:10px;font-weight:700;padding:6px 9px;border-radius:99px;background:#DCE9E1;color:#123D32;}
+  .sync-flow{display:flex;align-items:center;gap:8px;margin:20px 0;}
+  .sync-flow>div{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;}
+  .sync-flow small{font-size:9px;color:var(--slate-light);font-weight:700;}
+  .sync-flow strong{font-size:12px;color:var(--navy);}
+  .sync-flow span{font-size:10px;color:var(--slate);}
+  .sync-flow>b{font-size:15px;color:var(--slate-light);}
+  .sync-insight{border-left:3px solid var(--pink);padding:11px 13px;background:rgba(216,200,248,.24);border-radius:0 10px 10px 0;}
+  .sync-insight small{display:block;font-size:9px;letter-spacing:.1em;color:var(--slate-light);font-weight:700;margin-bottom:5px;}
+  .sync-insight strong{font-size:13px;}
+  .sync-insight p{font-size:12px;color:var(--slate);margin-top:5px;line-height:1.55;}
+  .sync-disclaimer{font-size:10px!important;margin-top:12px;color:var(--slate-light)!important;}
+  .sync-demo{border:1px solid #D5DFD8;background:#fff;border-radius:16px;overflow:hidden;align-self:start;}
+  .sync-demo-top{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;background:#123D32;color:white;font-size:10px;font-weight:700;letter-spacing:.08em;}
+  .sync-live{color:#D8C8F8;}
+  .sync-demo-form{padding:17px;display:flex;flex-direction:column;gap:8px;}
+  .sync-demo-form label{font-size:11px;color:var(--slate);font-weight:700;}
+  .sync-demo-form select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#F6F5F0;color:var(--ink);font-size:12px;}
+  .sync-actions{display:flex;gap:8px;margin-top:4px;}
+  .sync-actions button{flex:1;border:0;border-radius:9px;background:#123D32;color:white;padding:10px 9px;font-size:11px;font-weight:700;cursor:pointer;transition:.18s;}
+  .sync-actions button:hover{background:#E9AFC8;color:#123D32;}
+  .sync-actions .sync-secondary{background:#DCE9E1;color:#123D32;}
+  .sync-result{font-size:11px;line-height:1.5;padding:10px;border-radius:9px;background:#F6F5F0;color:var(--slate);min-height:48px;}
+  .sync-log,.sync-output{border:1px solid var(--line);border-radius:9px;padding:10px;background:#092D24;color:#DCE9E1;}
+  .sync-log small,.sync-output small{display:block;font-size:9px;letter-spacing:.08em;color:#D8C8F8;margin-bottom:6px;font-weight:700;}
+  .sync-log pre,.sync-output pre{font-size:10px;white-space:pre-wrap;word-break:break-word;line-height:1.5;max-height:140px;overflow:auto;}
+  @media(max-width:760px){.sync-case{grid-template-columns:1fr;padding:18px;gap:18px}.sync-flow{gap:5px}.sync-flow>div{padding:8px 6px}.sync-flow strong{font-size:10px}.sync-flow span{font-size:9px}.sync-actions{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -1359,6 +1394,23 @@
         </div>
       </div>
       <p class="performance-case-note">Resultados informados do projeto. Métricas exibidas como antes e depois.</p>
+    </article>
+
+
+    <article class="sync-case" aria-label="Demonstração de sincronização de pedidos Shopify">
+      <div class="sync-case-copy">
+        <div class="sync-kicker">04 · Integração & automação</div>
+        <h3>Sincronização de pedidos Shopify para uma base operacional</h3>
+        <p>Uma camada de integração transforma pedidos da Shopify em registros estruturados, com validação, controle de duplicidade e tratamento de falhas para manter a base de destino consistente.</p>
+        <div class="sync-tags"><span>Shopify API</span><span>Node.js</span><span>Firestore / Sheets</span><span>Idempotência</span><span>Retry</span></div>
+        <div class="sync-flow" aria-label="Fluxo de integração"><div><small>01</small><strong>Shopify</strong><span>Evento / pedido</span></div><b>→</b><div><small>02</small><strong>Processamento</strong><span>Validação</span></div><b>→</b><div><small>03</small><strong>Persistência</strong><span>Base de destino</span></div></div>
+        <div class="sync-insight"><small>RESILIÊNCIA</small><strong>Reprocessar sem duplicar.</strong><p>Uma chave de pedido permite identificar registros já processados. Em falhas temporárias, o fluxo pode tentar novamente sem criar entradas duplicadas.</p></div>
+        <p class="sync-disclaimer">Simulador demonstrativo: não está conectado à Shopify nem grava dados externos.</p>
+      </div>
+      <div class="sync-demo">
+        <div class="sync-demo-top"><span>ORDER SYNC · SIMULATOR</span><span class="sync-live">● LOCAL</span></div>
+        <div class="sync-demo-form"><label for="sync-order">Pedido de exemplo</label><select id="sync-order"><option value="1001">#1001 · Pago</option><option value="1002">#1002 · Pago</option><option value="1003">#1003 · Dados incompletos</option></select><label for="sync-destination">Destino</label><select id="sync-destination"><option>Firestore</option><option>Google Sheets</option></select><div class="sync-actions"><button id="sync-run" type="button">Processar pedido ↗</button><button id="sync-retry" type="button" class="sync-secondary">Simular retry</button></div><div id="sync-result" class="sync-result" aria-live="polite">Aguardando processamento. Execute o mesmo pedido novamente para testar o controle de duplicidade.</div><div class="sync-log"><small>LOG DE EXECUÇÃO</small><pre id="sync-log">[idle] Aguardando evento de pedido…</pre></div><div class="sync-output"><small>REGISTRO SIMULADO</small><pre id="sync-output">{ "status": "idle" }</pre></div></div>
+      </div>
     </article>
 
     <div class="section-head" style="margin-top: 58px;">
@@ -1766,6 +1818,42 @@
     workerResponse.textContent = JSON.stringify({status:'ok',assignedTo:assigned,storedKey:key},null,2);
     workerTeamList.innerHTML = workerTeam.map(member=>'<span class="'+(member===assigned?'active':'')+'">'+member+'</span>').join('');
   });
+
+
+  // Shopify order sync simulator: local mock, sem API ou persistência externa.
+  (() => {
+    const orderEl=document.getElementById('sync-order');
+    const destEl=document.getElementById('sync-destination');
+    const runEl=document.getElementById('sync-run');
+    const retryEl=document.getElementById('sync-retry');
+    const resultEl=document.getElementById('sync-result');
+    const logEl=document.getElementById('sync-log');
+    const outputEl=document.getElementById('sync-output');
+    const processed=new Set();
+    let lastOrder=null;
+    function process(retry=false){
+      const id=orderEl.value; const destination=destEl.value; lastOrder=id;
+      const order={id:'#'+id,source:'Shopify',destination,total:id==='1002'?249.90:129.90,currency:'BRL',financial_status:'paid',items:id==='1002'?2:1};
+      const steps=['Evento recebido: pedido '+order.id,'Payload normalizado e validado','Chave idempotente: shopify:order:'+id];
+      if(id==='1003'){
+        steps.push('Falha de validação: e-mail do cliente ausente');
+        resultEl.textContent='Pedido não processado. Payload incompleto identificado antes da gravação.';
+        outputEl.textContent=JSON.stringify({status:'validation_error',orderId:order.id,field:'customer.email'},null,2);
+      } else if(processed.has(id)){
+        steps.push('Registro já existe na base de destino','Execução encerrada sem duplicar');
+        resultEl.textContent='Duplicidade evitada: este pedido já foi sincronizado. Nenhum novo registro foi criado.';
+        outputEl.textContent=JSON.stringify({status:'duplicate',orderId:order.id,destination,created:false},null,2);
+      } else {
+        if(retry)steps.push('Retry manual solicitado');
+        steps.push('Gravação simulada em '+destination,'Status: sucesso');processed.add(id);
+        resultEl.textContent='Sincronização concluída! Pedido '+order.id+' validado e gravado na base demonstrativa.';
+        outputEl.textContent=JSON.stringify({status:'success',orderId:order.id,destination,record:{total:order.total,currency:order.currency,items:order.items},idempotencyKey:'shopify:order:'+id},null,2);
+      }
+      logEl.textContent=steps.map((s,i)=>'['+(i+1)+'] '+s).join('\\n');
+    }
+    runEl.addEventListener('click',()=>process(false));
+    retryEl.addEventListener('click',()=>process(true));
+  })();
 
 </script>
 
