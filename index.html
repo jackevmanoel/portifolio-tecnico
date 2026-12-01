@@ -172,7 +172,8 @@
     color: white;
   }
   .btn-whatsapp:hover {
-    background: var(--whatsapp-dark);\n    color: var(--navy);
+    background: var(--whatsapp-dark);
+    color: var(--navy);
     transform: translateY(-1px);
   }
   .btn-email {
@@ -1885,7 +1886,7 @@
     const result=document.getElementById('firebase-auth-result');
     const demoCnpj='12345678000190';
     button.addEventListener('click',()=>{
-      const normalized=(cnpjInput.value||'').replace(/\\D/g,'');
+      const normalized=(cnpjInput.value||'').replace(/\D/g,'');
       if(!normalized){result.textContent='Informe um CNPJ para iniciar a simulação.';return;}
       if(normalized===demoCnpj){result.textContent='✓ Parceiro de demonstração identificado. Fluxo ilustrativo: autenticação concluída → consulta ao documento clientes/'+normalized+' → permissões carregadas → acesso ao portal liberado.';}
       else {result.textContent='Acesso não encontrado na base fictícia desta demo. No fluxo real, a identidade e o cadastro seriam verificados pelos serviços conectados.';}
@@ -2011,7 +2012,7 @@
         resultEl.textContent='Sincronização concluída! Pedido '+order.id+' validado e gravado na base demonstrativa.';
         outputEl.textContent=JSON.stringify({status:'success',orderId:order.id,destination,record:{total:order.total,currency:order.currency,items:order.items},idempotencyKey:'shopify:order:'+id},null,2);
       }
-      logEl.textContent=steps.map((s,i)=>'['+(i+1)+'] '+s).join('\\n');
+      logEl.textContent=steps.map((s,i)=>'['+(i+1)+'] '+s).join('\n');
     }
     runEl.addEventListener('click',()=>process(false));
     retryEl.addEventListener('click',()=>process(true));
@@ -2084,7 +2085,7 @@
       else if(val==='temporary'){steps=['Evento recebido','Payload validado','Tentativa 1: timeout','Retry com backoff simulado','Tentativa 2: resposta 200','Registro concluído'];result={status:'recovered',attempts:2,retry:true};}
       else if(val==='invalid'){steps=['Evento recebido','Validação interrompeu o fluxo','Campo obrigatório ausente: customer.email','Nenhuma gravação executada'];result={status:'validation_error',http:422,stored:false};}
       else{steps=['Evento recebido','Chave idempotente calculada: '+key,'Chave já registrada','Evento descartado sem nova gravação'];result={status:'duplicate',ignored:true,stored:false};}
-      out.textContent=steps.map((x,i)=>(i+1)+'. '+x).join('\\n')+'\\n\\n'+JSON.stringify(result,null,2);
+      out.textContent=steps.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\n'+JSON.stringify(result,null,2);
     });
     const catRun=document.getElementById('catalog-run'),catOut=document.getElementById('catalog-output');
     catRun?.addEventListener('click',()=>{const name=document.getElementById('catalog-name').value.trim();const image=document.getElementById('catalog-image').value;const desc=document.getElementById('catalog-description').value;const issues=[];if(!name)issues.push('Nome do produto ausente');if(image==='no')issues.push('Adicionar imagem principal');if(desc==='empty')issues.push('Criar descrição');if(desc==='short')issues.push('Expandir descrição com benefícios, uso e informações relevantes');const priority=issues.length?'Revisar '+issues.length+' item(ns)':'Cadastro básico consistente';catOut.textContent=JSON.stringify({product:name||null,checklist:{image:image==='yes',description:desc==='complete'},status:priority,recommendations:issues.length?issues:['Revisar SEO, atributos e consistência visual antes da publicação']},null,2);});
