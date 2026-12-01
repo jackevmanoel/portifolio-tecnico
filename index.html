@@ -395,6 +395,69 @@
   .project-subblock .tag-row { margin-top: 10px; }
 
   /* ---------- PROJECTS ---------- */
+  .project-featured {
+    margin-bottom: 28px;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 4px);
+    background: linear-gradient(135deg, var(--white) 0%, var(--lavender-soft) 100%);
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+  }
+  .project-featured-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--volt);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .project-featured h3 {
+    font-size: clamp(21px, 3vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .project-featured-intro {
+    color: var(--slate);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .project-featured-details {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .project-featured-detail {
+    padding: 15px 16px;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(6,57,44,0.08);
+    border-radius: 12px;
+  }
+  .project-featured-detail strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  .project-featured-detail p {
+    color: var(--slate);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .project-featured .tag-row { margin-top: 18px; }
+  @media (max-width: 720px) {
+    .project-featured { grid-template-columns: 1fr; padding: 22px; gap: 20px; }
+  }
+
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -664,6 +727,46 @@
 <section id="projetos">
   <div class="wrap">
     <div class="section-head">
+      <div class="section-tag">Projetos em destaque</div>
+      <h2>Construindo soluções de ponta a ponta</h2>
+      <p class="section-desc">
+        Projetos que conectam interface, dados, integrações e necessidades reais da operação.
+      </p>
+    </div>
+
+    <article class="project-featured">
+      <div>
+        <div class="project-featured-kicker">Case de destaque · B2B</div>
+        <h3>Portal do Revendedor</h3>
+        <p class="project-featured-intro">
+          Desenvolvimento de um portal B2B para centralizar a experiência dos parceiros
+          comerciais em um ambiente exclusivo. A solução reúne autenticação por CNPJ,
+          catálogo conectado à Shopify e recursos para apoiar a rotina dos revendedores.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Firebase Authentication</span>
+          <span class="tag">Firestore</span>
+          <span class="tag">Shopify Storefront API</span>
+          <span class="tag">Cloudflare Pages</span>
+        </div>
+      </div>
+      <div class="project-featured-details">
+        <div class="project-featured-detail">
+          <strong>Desafio</strong>
+          <p>Organizar recursos e informações para parceiros em um espaço digital com acesso controlado.</p>
+        </div>
+        <div class="project-featured-detail">
+          <strong>Solução desenvolvida</strong>
+          <p>Portal com login por CNPJ, catálogo, carrinho e pedidos, além de comunicados, materiais e páginas específicas para parceiros.</p>
+        </div>
+        <div class="project-featured-detail">
+          <strong>Integração</strong>
+          <p>Conexão com o ecossistema Shopify e estrutura de dados/autenticação usando Firebase.</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-head" style="margin-top: 58px;">
       <div class="section-tag">Código aberto</div>
       <h2>Projetos de exemplo</h2>
       <p class="section-desc">
