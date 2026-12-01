@@ -1940,9 +1940,10 @@
       {id:'RUN-019',name:'Firestore · Atualização de cursos',time:'Hoje, 13:45',status:'success',detail:'Sincronização concluída'}
     ];
     function updateMetrics(){
-      totalEl.textContent=24+entries.length-6;
-      const successes=21+entries.filter(e=>e.status==='success'&&Number(e.id.slice(4))>24).length;
-      const failures=3+entries.filter(e=>e.status==='failed'&&Number(e.id.slice(4))>24).length;
+      const baselineSuccess=18, baselineFailed=1;
+      const successes=baselineSuccess+entries.filter(e=>e.status==='success'||e.status==='retry').length;
+      const failures=baselineFailed+entries.filter(e=>e.status==='failed').length;
+      totalEl.textContent=baselineSuccess+baselineFailed+entries.length;
       successEl.textContent=successes;failedEl.textContent=failures;
       rateEl.textContent=(successes/(successes+failures)*100).toFixed(1).replace('.',',')+'%';
     }
