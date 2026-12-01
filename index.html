@@ -39,6 +39,21 @@
 
   a { color: inherit; }
 
+  .skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    transform: translateY(-150%);
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { transform: translateY(0); }
+
   .mono {
     font-family: Arial, Helvetica, sans-serif;
   }
@@ -1159,6 +1174,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
 
 <nav>
   <div class="wrap">
@@ -1175,6 +1191,9 @@
     </ul>
   </div>
 </nav>
+
+<main id="main-content">
+
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -1783,6 +1802,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer id="contato">
   <div class="wrap">
