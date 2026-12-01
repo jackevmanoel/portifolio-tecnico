@@ -597,6 +597,16 @@
   @media (max-width: 640px) {
     .skills-grid { grid-template-columns: 1fr; }
   }
+  .skill-group {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+  }
+  .skill-group-primary {
+    background: linear-gradient(135deg, var(--lavender-soft), var(--white));
+    border-color: rgba(6,57,44,0.16);
+  }
   .skill-group h4 {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12.5px;
@@ -953,17 +963,23 @@
     <div class="section-head">
       <div class="section-tag">Stack</div>
       <h2>Habilidades técnicas</h2>
+      <p class="section-desc">
+        Minha stack combina desenvolvimento de lojas e aplicações, integrações
+        entre sistemas e automação de processos de e-commerce.
+      </p>
     </div>
 
     <div class="skills-grid">
-      <div class="skill-group">
-        <h4>Shopify</h4>
+      <div class="skill-group skill-group-primary">
+        <h4>Shopify & E-commerce</h4>
         <div class="tag-row">
+          <span class="tag">Shopify Plus</span>
           <span class="tag">Liquid</span>
           <span class="tag">Checkout UI Extensions</span>
           <span class="tag">Shopify Flow</span>
           <span class="tag">Storefront API</span>
           <span class="tag">Admin GraphQL</span>
+          <span class="tag">Core Web Vitals</span>
         </div>
       </div>
       <div class="skill-group">
@@ -971,19 +987,22 @@
         <div class="tag-row">
           <span class="tag">JavaScript</span>
           <span class="tag">React</span>
-          <span class="tag">HTML5 / CSS3</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
           <span class="tag">WordPress</span>
-          <span class="tag">Performance web</span>
+          <span class="tag">UX / CRO</span>
+          <span class="tag">Performance Web</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Back-end & Cloud</h4>
+        <h4>Back-end & APIs</h4>
         <div class="tag-row">
           <span class="tag">Node.js</span>
-          <span class="tag">Cloudflare Workers</span>
-          <span class="tag">Firebase/Firestore</span>
           <span class="tag">APIs REST</span>
-          <span class="tag">VPS / Nginx</span>
+          <span class="tag">Webhooks</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Firestore</span>
+          <span class="tag">Cloudflare Workers</span>
         </div>
       </div>
       <div class="skill-group">
@@ -992,29 +1011,36 @@
           <span class="tag">Google Apps Script</span>
           <span class="tag">Bitrix24</span>
           <span class="tag">Instagram Graph API</span>
+          <span class="tag">Pagar.me</span>
+          <span class="tag">Bling ERP</span>
           <span class="tag">Klaviyo</span>
           <span class="tag">GoAffPro</span>
           <span class="tag">Tidio</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Infraestrutura & Segurança</h4>
+        <h4>Infraestrutura & DevOps</h4>
         <div class="tag-row">
+          <span class="tag">VPS</span>
+          <span class="tag">Nginx</span>
+          <span class="tag">Cloudflare</span>
           <span class="tag">Docker</span>
           <span class="tag">AWS</span>
           <span class="tag">DigitalOcean</span>
           <span class="tag">Redis</span>
-          <span class="tag">Auditoria de APIs</span>
+          <span class="tag">SQLite</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Negócio & Análise</h4>
+        <h4>Dados & Performance</h4>
         <div class="tag-row">
-          <span class="tag">CRO</span>
-          <span class="tag">UX</span>
           <span class="tag">Google Analytics</span>
           <span class="tag">Google Ads</span>
           <span class="tag">KPIs</span>
+          <span class="tag">CRO</span>
+          <span class="tag">UX</span>
+          <span class="tag">Auditoria de APIs</span>
+          <span class="tag">Segurança Firebase</span>
         </div>
       </div>
     </div>
