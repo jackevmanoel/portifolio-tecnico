@@ -7,107 +7,268 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070812'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='bold' fill='%23F2C14E' text-anchor='middle'%3EJV%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070812;color:#F4EFE6;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#scene:active{cursor:grabbing}
-.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 40%,transparent 0 35%,rgba(7,8,18,.55) 78%,#070812)}
-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,44px);background:linear-gradient(#070812dd,transparent)}
-.logo{font-weight:900}.logo b{color:#F2C14E}nav{display:flex;gap:18px}nav a{color:#F4EFE6;text-decoration:none;font-size:14px}nav a:hover{color:#F2C14E}
-main{position:relative;z-index:2}section{min-height:100svh;display:flex;align-items:center;padding:96px clamp(20px,6vw,84px);pointer-events:none}
-section .card{pointer-events:auto;max-width:620px}section.right{justify-content:flex-end}section.center{justify-content:center;text-align:center}section.center .card{max-width:760px}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 85% -10%,#1D3E7A66,transparent 60%),radial-gradient(700px 500px at -10% 40%,#F2C14E14,transparent 60%),#070812}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#F2C14E,#7aa2ff);z-index:50}
+header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);background:#070812d9;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
+.logo{font-weight:900}.logo b{color:#F2C14E}nav{display:flex;gap:18px}nav a{color:#F4EFE6;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:#F2C14E}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+section{padding:clamp(56px,9vw,110px) 0}
 .eyebrow{color:#F2C14E;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(44px,9vw,104px);line-height:.92;margin:14px 0;letter-spacing:-.04em}h2{font-size:clamp(34px,6vw,64px);line-height:1;margin:12px 0;letter-spacing:-.03em}
-p{font-size:clamp(16px,2.2vw,20px);line-height:1.55;color:#E9E2D5;max-width:56ch}.center p{margin-inline:auto}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.center .btns{justify-content:center}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:13px 22px;border-radius:999px;background:#F2C14E;color:#071B45;font-weight:900;text-decoration:none;border:2px solid #F2C14E}
-.btn.ghost{background:rgba(7,8,18,.45);color:#F4EFE6;border-color:#F4EFE688;backdrop-filter:blur(8px)}.btn:hover{transform:translateY(-2px)}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.chip{padding:8px 13px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff12;backdrop-filter:blur(8px);font-size:14px}
-.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.num{background:#0d1024cc;border:1px solid #ffffff22;border-radius:18px;padding:18px;backdrop-filter:blur(10px)}
-.num strong{display:block;font-size:clamp(24px,4vw,40px);color:#F2C14E}.num span{font-size:14px;color:#E9E2D5}
-.hint{position:fixed;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);background:#0d1024cc;border:1px solid #ffffff2a;padding:9px 15px;border-radius:999px;font-size:13px;white-space:nowrap;backdrop-filter:blur(10px)}
-#label{position:fixed;z-index:9;right:18px;bottom:64px;background:#F2C14E;color:#071B45;font-weight:900;padding:10px 14px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none}#label.show{opacity:1}
-.fallback{display:none;position:fixed;inset:0;background:radial-gradient(circle at 70% 35%,#1D3E7A,#070812 65%)}body.no3d .fallback{display:block}body.no3d #scene{display:none}
-footer{position:relative;z-index:2;text-align:center;padding:28px;color:#cfc7b8;font-size:14px}:focus-visible{outline:3px solid #F2C14E;outline-offset:3px}
-@media(max-width:700px){nav a:not(:last-child){display:none}section{padding:92px 20px 110px;align-items:flex-end}section.right{justify-content:flex-start}.numbers{grid-template-columns:1fr}.hint{font-size:12px;bottom:12px}h1{font-size:56px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+h1{font-size:clamp(42px,7vw,84px);line-height:.95;margin:14px 0;letter-spacing:-.04em}h1 .hl{color:#F2C14E}
+h2{font-size:clamp(32px,5vw,56px);line-height:1.02;margin:12px 0;letter-spacing:-.03em}
+p{font-size:clamp(16px,2vw,19px);line-height:1.6;color:#E9E2D5;max-width:58ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:13px 24px;border-radius:999px;background:#F2C14E;color:#071B45;font-weight:900;text-decoration:none;border:2px solid #F2C14E;transition:transform .2s}
+.btn.ghost{background:transparent;color:#F4EFE6;border-color:#F4EFE666}.btn:hover{transform:translateY(-3px)}
+.reveal{opacity:0;transform:translateY(46px) rotateX(8deg);transform-origin:top;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,72px)}
+.stage{position:relative;height:540px;border-radius:28px;border:1px solid #ffffff22;background:radial-gradient(circle at 50% 42%,#1D3E7A55,#0d1024 68%);overflow:hidden;box-shadow:0 40px 90px #000a, inset 0 1px 0 #ffffff22;perspective:900px}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#scene:active{cursor:grabbing}
+.stage .ring{position:absolute;left:50%;top:46%;width:78%;aspect-ratio:1;border:1px dashed #F2C14E55;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);animation:spinring 26s linear infinite;pointer-events:none}
+@keyframes spinring{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+.badge{position:absolute;z-index:3;padding:9px 14px;border-radius:14px;background:#0d1024e6;border:1px solid #ffffff2a;font-weight:800;font-size:14px;box-shadow:0 16px 34px #0009;animation:floaty 5s ease-in-out infinite;pointer-events:none}
+.badge small{display:block;color:#F2C14E;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.b1{top:22px;left:20px}.b2{top:86px;right:18px;animation-delay:-1.6s}.b3{bottom:88px;left:18px;animation-delay:-3s}.b4{bottom:22px;right:20px;animation-delay:-.8s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+.stagehint{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);background:#070812cc;border:1px solid #ffffff2a;padding:8px 14px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+#label{position:absolute;z-index:4;left:50%;top:18px;transform:translate(-50%,-8px);background:#F2C14E;color:#071B45;font-weight:900;padding:9px 15px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none}#label.show{opacity:1;transform:translate(-50%,0)}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.num{background:linear-gradient(160deg,#141838,#0d1024);border:1px solid #ffffff20;border-radius:20px;padding:24px 20px;box-shadow:0 22px 44px #0007;transform-style:preserve-3d;transition:transform .25s}
+.num strong{display:block;font-size:clamp(30px,4.4vw,48px);color:#F2C14E;letter-spacing:-.02em}.num span{color:#E9E2D5;font-size:14.5px;line-height:1.45;display:block;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;perspective:1200px}
+.flip{height:360px;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.7,.25,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .flip-inner{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;border-radius:24px;padding:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #ffffff22;overflow:hidden;display:flex;flex-direction:column}
+.face.front{background:linear-gradient(155deg,#1D3E7A,#0d1024 72%)}
+.face.front:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#F2C14E55,transparent 65%);right:-90px;top:-90px;animation:pulse 4.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+.face.back{background:linear-gradient(155deg,#F2C14E,#e0a92e);color:#071B45;transform:rotateY(180deg)}
+.face .tag{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.face h3{font-size:29px;line-height:1.08;margin:14px 0 10px;letter-spacing:-.02em;position:relative}
+.face p{font-size:15.5px;position:relative}.face.back p{color:#071B45}
+.face .big{margin-top:auto;font-size:44px;font-weight:900;letter-spacing:-.03em;position:relative}
+.face .tap{margin-top:auto;font-size:13px;font-weight:800;opacity:.85;position:relative}
+.face ul{margin:8px 0 0;padding-left:19px;line-height:1.65;font-size:15.5px;font-weight:600}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px);align-items:center}
+.dash{background:linear-gradient(160deg,#141838,#0a0d20);border:1px solid #ffffff22;border-radius:26px;padding:26px;box-shadow:0 34px 70px #0009;transform-style:preserve-3d;transition:transform .3s}
+.dash h3{margin:0 0 4px;font-size:19px}.dash .sub{color:#cfc7b8;font-size:13.5px;margin-bottom:20px}
+.bar{margin:16px 0}.bar .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:7px}.bar .row b{color:#F2C14E}
+.track{height:12px;border-radius:99px;background:#ffffff14;overflow:hidden}.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1D3E7A,#7aa2ff,#F2C14E);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.flow{display:flex;align-items:center;gap:0;margin-top:26px;position:relative}
+.node{flex:1;text-align:center;position:relative;z-index:1}.node i{display:block;width:46px;height:46px;margin:0 auto 8px;border-radius:15px;background:#1D3E7A;border:1px solid #7aa2ff88;font-style:normal;font-weight:900;line-height:46px;animation:floaty 4.6s ease-in-out infinite}
+.node:nth-child(3) i{animation-delay:-1.2s}.node:nth-child(5) i{animation-delay:-2.4s}.node:nth-child(7) i{animation-delay:-3.4s}
+.node span{font-size:12px;font-weight:700;color:#E9E2D5}
+.link{flex:.6;height:3px;background:linear-gradient(90deg,#7aa2ff,#F2C14E);border-radius:9px;margin-bottom:26px;position:relative;overflow:visible}
+.link:after{content:"";position:absolute;top:50%;left:0;width:11px;height:11px;border-radius:50%;background:#F2C14E;transform:translate(-50%,-50%);box-shadow:0 0 16px #F2C14E;animation:travel 2.2s linear infinite}
+@keyframes travel{to{left:100%}}
+.marquee{overflow:hidden;border-block:1px solid #ffffff1c;padding:16px 0;margin-top:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;gap:14px;width:max-content;animation:marq 30s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.mchip{padding:11px 20px;border-radius:999px;border:1px solid #ffffff2c;background:#ffffff0d;font-weight:800;white-space:nowrap}
+.mchip b{color:#F2C14E}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{padding:11px 18px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff0d;font-size:15px;font-weight:700;color:#F4EFE6;cursor:pointer;transition:.2s;font-family:inherit}
+.chip:hover,.chip.on{background:#F2C14E;color:#071B45;transform:translateY(-3px)}
+#stackDetail{margin-top:20px;background:#0d1024;border:1px solid #F2C14E55;border-radius:18px;padding:20px 22px;font-size:16.5px;line-height:1.6;min-height:86px}
+#stackDetail b{color:#F2C14E}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.step{background:#0d1024;border:1px solid #ffffff1e;border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.step:before{content:attr(data-n);position:absolute;right:10px;top:-14px;font-size:74px;font-weight:900;color:#F2C14E22}
+.step h3{margin:0 0 8px;font-size:18px;position:relative}.step p{font-size:14.5px;margin:0;position:relative}
+.contact{text-align:center}.contact p{margin-inline:auto}.contact .btns{justify-content:center}
+footer{text-align:center;padding:30px 16px 44px;color:#cfc7b8;font-size:14px;border-top:1px solid #ffffff14}
+:focus-visible{outline:3px solid #F2C14E;outline-offset:3px}
+@media(max-width:900px){.hero,.panel{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.flip{height:320px}.numbers{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.stage{height:430px}}
+@media(max-width:560px){nav a:not(:last-child){display:none}.numbers,.steps{grid-template-columns:1fr}.stage{height:400px}.b2{top:74px}.badge{font-size:12.5px;padding:8px 11px}h1{font-size:46px}.node span{font-size:10.5px}.node i{width:38px;height:38px;line-height:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.mtrack{animation:none;flex-wrap:wrap;width:auto}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body>
-<div class="fallback" aria-hidden="true"></div>
-<canvas id="scene" aria-label="Cena 3D interativa. Arraste para girar e role a página para mover a câmera."></canvas>
-<div class="vignette" aria-hidden="true"></div>
-<header><div class="logo">Jackeliny <b>Vieira</b></div><nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#contato">Contato</a></nav></header>
+<div id="progress" aria-hidden="true"></div>
+<header><div class="logo">Jackeliny <b>Vieira</b></div><nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#operacao">Operação</a><a href="#stack">Stack</a><a href="#contato">Contato</a></nav></header>
 <main>
-<section><div class="card"><div class="eyebrow">Desenvolvedora Full Stack</div><h1>Eu construo sistemas que rodam de verdade.</h1>
+<section class="hero">
+<div class="reveal in"><div class="eyebrow">Desenvolvedora Full Stack</div>
+<h1>Eu construo sistemas que <span class="hl">rodam de verdade.</span></h1>
 <p>Mais de 6 anos de programação e desenvolvimento, com React, TypeScript, Node.js, PHP, Shopify Plus, integrações, APIs e automação em produção.</p>
-<div class="btns"><a class="btn" href="https://wa.me/5511968107412?text=Ol%C3%A1%2C%20Jackeliny!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20oportunidade.">Chamar no WhatsApp</a><a class="btn ghost" href="../curriculo.html">Ver currículo</a></div></div></section>
-<section class="right" id="projetos"><div class="card"><div class="eyebrow">Projeto em destaque</div><h2>Portal de revenda B2B</h2>
-<p>Preços diferenciados, prazos, frete, dados de faturamento, catálogo e pedidos em uma única plataforma para cerca de 300 revendedores.</p>
-<div class="numbers"><div class="num"><strong>300</strong><span>revendedores atendidos</span></div><div class="num"><strong>3h → 45min</strong><span>preparação de pedidos</span></div><div class="num"><strong>2.000/mês</strong><span>pedidos na operação integrada</span></div></div></div></section>
-<section><div class="card"><div class="eyebrow">Integrações e performance</div><h2>Loja, ERP, CRM, pagamento e logística conversando.</h2>
-<p>Mais de seis integrações em operação Shopify Plus, com webhooks, incidentes em produção e automações. No mobile, o carregamento caiu de 4,6s para 0,9s.</p>
-<div class="chips"><span class="chip">Shopify Plus</span><span class="chip">APIs REST e GraphQL</span><span class="chip">Webhooks</span><span class="chip">ERP e CRM</span><span class="chip">Core Web Vitals</span></div></div></section>
-<section class="right" id="stack"><div class="card"><div class="eyebrow">Stack</div><h2>Toque nos cubos da cena.</h2>
-<p>Cada cubo orbitando o objeto central é uma frente do meu trabalho. Clique ou toque para identificar. Também dá para arrastar a cena para girar.</p>
-<div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">PHP</span><span class="chip">C# e .NET</span><span class="chip">React Native</span><span class="chip">GitHub Actions</span><span class="chip">AWS</span><span class="chip">Docker</span></div>
-<p>C# e .NET: 6 meses a 1 ano de experiência. Formação em Análise e Desenvolvimento de Sistemas na UNISA, concluindo em dezembro de 2026.</p></div></section>
-<section class="center" id="contato"><div class="card"><div class="eyebrow">Disponibilidade imediata</div><h2>CLT ou PJ, híbrido em São Paulo e região ou remoto no Brasil.</h2>
+<div class="btns"><a class="btn" href="https://wa.me/5511968107412?text=Ol%C3%A1%2C%20Jackeliny!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20oportunidade.">Chamar no WhatsApp</a><a class="btn ghost" href="../curriculo.html">Ver currículo</a></div></div>
+<div class="stage" id="stage">
+<canvas id="scene" aria-label="Objeto 3D interativo. Arraste para girar e toque nos cubos da stack."></canvas>
+<div class="ring" aria-hidden="true"></div>
+<div class="badge b1"><small>Experiência</small>6+ anos de código</div>
+<div class="badge b2"><small>Operação</small>2.000 pedidos/mês</div>
+<div class="badge b3"><small>Performance</small>4,6s → 0,9s</div>
+<div class="badge b4"><small>Portal B2B</small>300 revendedores</div>
+<div id="label" role="status"></div>
+<div class="stagehint">Arraste para girar · toque nos cubos</div>
+</div>
+</section>
+
+<section aria-label="Números">
+<div class="numbers">
+<div class="num reveal" data-tilt><strong><span data-count="6" data-suffix="+">0</span></strong><span>anos de programação e desenvolvimento</span></div>
+<div class="num reveal" data-tilt><strong><span data-count="300">0</span></strong><span>revendedores atendidos no portal B2B</span></div>
+<div class="num reveal" data-tilt><strong><span data-count="2000">0</span></strong><span>pedidos por mês na operação integrada</span></div>
+<div class="num reveal" data-tilt><strong><span data-count="28">0</span></strong><span>projetos entregues como freelance</span></div>
+</div>
+</section>
+
+<section id="projetos">
+<div class="reveal"><div class="eyebrow">Projetos</div><h2>Toque nos cards para virar.</h2>
+<p>Cada card guarda o resultado atrás. No computador, é só passar o mouse.</p></div>
+<div class="cards">
+<button class="flip reveal" aria-label="Portal de revenda B2B, toque para ver o resultado"><span class="flip-inner">
+<span class="face front"><span class="tag">Portal B2B</span><h3>Revenda com preço, prazo e frete num lugar só</h3><p>Preços diferenciados, prazos, frete, dados de faturamento, catálogo e pedidos em uma única plataforma.</p><span class="tap">Virar para ver o resultado →</span></span>
+<span class="face back"><span class="tag">Resultado</span><span class="big">3h → 45min</span><ul><li>Cerca de 300 revendedores atendidos</li><li>Preparação de pedidos muito mais rápida</li><li>Autenticação e regras por revendedor</li></ul></span>
+</span></button>
+<button class="flip reveal" aria-label="Operação Shopify Plus, toque para ver o resultado"><span class="flip-inner">
+<span class="face front"><span class="tag">Shopify Plus</span><h3>Loja, ERP, CRM, pagamento e logística conversando</h3><p>Mais de seis integrações em produção, com webhooks, automações e incidentes resolvidos na operação real.</p><span class="tap">Virar para ver o resultado →</span></span>
+<span class="face back"><span class="tag">Resultado</span><span class="big">2.000/mês</span><ul><li>Pedidos fluindo entre os sistemas</li><li>Extensões de checkout em React e Node.js</li><li>Suporte e sustentação em produção</li></ul></span>
+</span></button>
+<button class="flip reveal" aria-label="Performance mobile, toque para ver o resultado"><span class="flip-inner">
+<span class="face front"><span class="tag">Performance</span><h3>Loja rápida no celular de verdade</h3><p>Otimização de Core Web Vitals com foco em carregamento, resposta ao toque e estabilidade visual.</p><span class="tap">Virar para ver o resultado →</span></span>
+<span class="face back"><span class="tag">Resultado</span><span class="big">4,6s → 0,9s</span><ul><li>INP de 467ms para 187ms</li><li>CLS de 0,75 para 0,10</li><li>Experiência mobile muito mais leve</li></ul></span>
+</span></button>
+</div>
+</section>
+
+<section id="operacao" class="panel">
+<div class="reveal"><div class="eyebrow">Operação ao vivo</div><h2>Um pedido, do clique à etiqueta.</h2>
+<p>É assim que eu penso integração: cada sistema fazendo a sua parte, com o pedido andando sem ninguém precisar empurrar na mão. O painel ao lado mostra os números reais dessa operação.</p>
+<div class="btns"><a class="btn ghost" href="#stack">Ver minha stack</a></div></div>
+<div class="dash reveal" data-tilt>
+<h3>Operação integrada</h3><div class="sub">Números reais de produção</div>
+<div class="bar"><div class="row"><span>Pedidos por mês</span><b>2.000</b></div><div class="track"><div class="fill" data-w="92"></div></div></div>
+<div class="bar"><div class="row"><span>Revendedores no portal</span><b>300</b></div><div class="track"><div class="fill" data-w="68"></div></div></div>
+<div class="bar"><div class="row"><span>Tempo de preparo do pedido</span><b>−75%</b></div><div class="track"><div class="fill" data-w="75"></div></div></div>
+<div class="bar"><div class="row"><span>Carregamento mobile</span><b>0,9s</b></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+<div class="flow" aria-label="Fluxo do pedido: loja, pagamento, ERP e logística">
+<div class="node"><i>1</i><span>Loja</span></div><div class="link"></div>
+<div class="node"><i>2</i><span>Pagamento</span></div><div class="link"></div>
+<div class="node"><i>3</i><span>ERP</span></div><div class="link"></div>
+<div class="node"><i>4</i><span>Logística</span></div>
+</div>
+</div>
+</section>
+
+<section id="stack">
+<div class="reveal"><div class="eyebrow">Stack</div><h2>Tecnologia com contexto, não lista solta.</h2>
+<p>Toque numa tecnologia para ver como ela entra no meu trabalho.</p></div>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+<div class="chips reveal" id="chips"></div>
+<div id="stackDetail" class="reveal" role="status"></div>
+<p class="reveal" style="margin-top:18px">Formação em Análise e Desenvolvimento de Sistemas na UNISA, concluindo em dezembro de 2026.</p>
+</section>
+
+<section>
+<div class="reveal"><div class="eyebrow">Como eu trabalho</div><h2>Do problema à solução, sem enrolação.</h2></div>
+<div class="steps">
+<div class="step reveal" data-n="1"><h3>Entendo a operação</h3><p>Antes do código, eu olho o processo real: onde trava, onde duplica, onde perde tempo.</p></div>
+<div class="step reveal" data-n="2"><h3>Desenho a solução</h3><p>Arquitetura simples de manter, com integração pensada para não quebrar em produção.</p></div>
+<div class="step reveal" data-n="3"><h3>Entrego rodando</h3><p>Código em produção com teste, monitoramento e cuidado com performance.</p></div>
+<div class="step reveal" data-n="4"><h3>Sustento e melhoro</h3><p>Incidente, ajuste e evolução contínua, porque sistema bom é sistema vivo.</p></div>
+</div>
+</section>
+
+<section class="contact" id="contato">
+<div class="reveal"><div class="eyebrow">Disponibilidade imediata</div>
+<h2>CLT ou PJ, híbrido em São Paulo e região ou remoto no Brasil.</h2>
 <p>Full stack, back-end, integrações, automação, sistemas internos e suporte de TI.</p>
-<div class="btns"><a class="btn" href="https://wa.me/5511968107412?text=Ol%C3%A1%2C%20Jackeliny!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20oportunidade.">WhatsApp</a><a class="btn ghost" href="https://linkedin.com/in/jackeliny-vieiraaa">LinkedIn</a><a class="btn ghost" href="https://github.com/jackevmanoel">GitHub</a><a class="btn ghost" href="mailto:jackevmanoel@icloud.com">E-mail</a></div></div></section>
+<div class="btns"><a class="btn" href="https://wa.me/5511968107412?text=Ol%C3%A1%2C%20Jackeliny!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20oportunidade.">WhatsApp</a><a class="btn ghost" href="https://linkedin.com/in/jackeliny-vieiraaa">LinkedIn</a><a class="btn ghost" href="https://github.com/jackevmanoel">GitHub</a><a class="btn ghost" href="mailto:jackevmanoel@icloud.com">E-mail</a></div></div>
+</section>
 </main>
 <footer>Jackeliny Vieira · Portfólio em prévia 3D · <a href="../" style="color:#F2C14E">versão oficial</a></footer>
-<div class="hint">Arraste para girar · role para viajar pela cena</div><div id="label" role="status"></div>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll',()=>{const m=document.body.scrollHeight-innerHeight;document.getElementById('progress').style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.done)return;el.done=1;const end=+el.dataset.count,suf=el.dataset.suffix||'';let t0=null;
+const step=ts=>{if(!t0)t0=ts;const p=Math.min((ts-t0)/1400,1),v=Math.round(end*(1-Math.pow(1-p,3)));
+el.textContent=v.toLocaleString('pt-BR')+suf;if(p<1&&!reduced)requestAnimationFrame(step);else el.textContent=end.toLocaleString('pt-BR')+suf};requestAnimationFrame(step)});
+e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+io.unobserve(e.target)}),{threshold:.22});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.flip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flipped')));
+if(matchMedia('(hover:hover)').matches&&!reduced)document.querySelectorAll('[data-tilt]').forEach(el=>{
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+el.addEventListener('pointerleave',()=>el.style.transform='')});
+const stack=[['React','Interfaces em produção, incluindo extensões de checkout Shopify Plus e sistemas internos.'],
+['TypeScript','Tipagem para manter front e back organizados em projetos que crescem.'],
+['Node.js','Mais de 3 anos de back-end em produção: APIs, webhooks e automações.'],
+['PHP','Sistemas web e integrações em projetos freelance e operações reais.'],
+['C# e .NET','6 meses a 1 ano de experiência, frente que estou fortalecendo para vagas full stack .NET.'],
+['React Native','Desenvolvimento mobile com a mesma base de React que uso na web.'],
+['GitHub Actions','Automação de build, testes e publicação direto do repositório.'],
+['Shopify Plus','Lojas, checkout, Liquid e integrações numa operação de 2.000 pedidos por mês.'],
+['AWS','Serviços em nuvem e serverless rodando em produção.'],
+['Docker','2 anos empacotando e subindo aplicações de forma previsível.']];
+const chips=document.getElementById('chips'),detail=document.getElementById('stackDetail'),mt=document.getElementById('mtrack');
+mt.innerHTML=stack.concat(stack).map(s=>`<span class="mchip"><b>◆</b> ${s[0]}</span>`).join('');
+function showStack(i){document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',i===j));
+detail.innerHTML=`<b>${stack[i][0]}.</b> ${stack[i][1]}`}
+stack.forEach((s,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=s[0];
+b.addEventListener('click',()=>showStack(i));chips.appendChild(b)});showStack(0);
+</script>
 <script type="module">
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const canvas=document.getElementById('scene'),label=document.getElementById('label');
-let THREE;try{THREE=await import('three')}catch(e){document.body.classList.add('no3d')}
-if(THREE){try{init()}catch(e){document.body.classList.add('no3d')}}
+const stage=document.getElementById('stage'),canvas=document.getElementById('scene'),label=document.getElementById('label');
+let THREE;try{THREE=await import('three')}catch(e){}
+if(THREE){try{init()}catch(e){}}
 function init(){
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.6:2));
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x070812,.045);
-const camera=new THREE.PerspectiveCamera(48,1,.1,100);camera.position.set(0,.4,9);
-scene.add(new THREE.AmbientLight(0xffffff,.55));
-const key=new THREE.PointLight(0xF2C14E,90);key.position.set(5,4,6);scene.add(key);
-const rim=new THREE.PointLight(0x4f7cff,70);rim.position.set(-6,-2,3);scene.add(rim);
-const world=new THREE.Group();scene.add(world);
-const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,.48,220,32),new THREE.MeshStandardMaterial({color:0x1D3E7A,metalness:.85,roughness:.22,emissive:0x071B45,emissiveIntensity:.35}));world.add(knot);
-const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.55,1),new THREE.MeshBasicMaterial({color:0xF2C14E,wireframe:true,transparent:true,opacity:.32}));world.add(wire);
-const core=new THREE.Mesh(new THREE.SphereGeometry(.62,48,48),new THREE.MeshStandardMaterial({color:0xF2C14E,metalness:.4,roughness:.25,emissive:0xF2C14E,emissiveIntensity:.55}));world.add(core);
-const rings=[];[[3.15,.035,0xF2C14E],[3.55,.025,0x7aa2ff],[2.85,.02,0xF4EFE6]].forEach(([r,t,c],i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,180),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.75}));ring.rotation.set(Math.PI/2.4+i*.55,i*.7,i*.35);world.add(ring);rings.push(ring)});
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0d1024,.05);
+const camera=new THREE.PerspectiveCamera(46,1,.1,100);camera.position.set(0,.3,8.6);
+scene.add(new THREE.AmbientLight(0xffffff,.6));
+const key=new THREE.PointLight(0xF2C14E,80);key.position.set(5,4,6);scene.add(key);
+const rim=new THREE.PointLight(0x4f7cff,65);rim.position.set(-6,-2,3);scene.add(rim);
+const world=new THREE.Group();world.scale.setScalar(.82);scene.add(world);
+const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.35,.42,200,30),new THREE.MeshStandardMaterial({color:0x1D3E7A,metalness:.85,roughness:.22,emissive:0x071B45,emissiveIntensity:.4}));world.add(knot);
+const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,1),new THREE.MeshBasicMaterial({color:0xF2C14E,wireframe:true,transparent:true,opacity:.3}));world.add(wire);
+const core=new THREE.Mesh(new THREE.SphereGeometry(.54,48,48),new THREE.MeshStandardMaterial({color:0xF2C14E,metalness:.4,roughness:.25,emissive:0xF2C14E,emissiveIntensity:.6}));world.add(core);
+const rings=[];[[2.7,.03,0xF2C14E],[3.05,.022,0x7aa2ff]].forEach(([r,t,c],i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,160),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.8}));ring.rotation.set(Math.PI/2.4+i*.6,i*.7,i*.35);world.add(ring);rings.push(ring)});
 const names=['React','TypeScript','Node.js','PHP','C# / .NET','React Native','GitHub Actions','Shopify Plus','AWS','Docker'];
 const colors=[0x61dafb,0x3178c6,0x7ac74f,0x8892bf,0x9b4dca,0x61dafb,0xF2C14E,0x95bf47,0xff9900,0x2496ed];const cubes=[];
-names.forEach((name,i)=>{const cube=new THREE.Mesh(new THREE.BoxGeometry(.42,.42,.42),new THREE.MeshStandardMaterial({color:colors[i],metalness:.55,roughness:.3,emissive:colors[i],emissiveIntensity:.18}));
-cube.userData={name,angle:i/names.length*Math.PI*2,radius:3.35,speed:.22+(i%3)*.05,y:Math.sin(i*1.7)*1.15};world.add(cube);cubes.push(cube)});
-const N=innerWidth<700?700:1500,pos=new Float32Array(N*3);
-for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*26;pos[i*3+1]=(Math.random()-.5)*16;pos[i*3+2]=-Math.random()*14+3}
+names.forEach((name,i)=>{const cube=new THREE.Mesh(new THREE.BoxGeometry(.4,.4,.4),new THREE.MeshStandardMaterial({color:colors[i],metalness:.55,roughness:.3,emissive:colors[i],emissiveIntensity:.22}));
+cube.userData={name,angle:i/names.length*Math.PI*2,radius:2.95,speed:.25+(i%3)*.06,y:Math.sin(i*1.7)*1.05};world.add(cube);cubes.push(cube)});
+const N=innerWidth<700?450:900,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*18;pos[i*3+1]=(Math.random()-.5)*12;pos[i*3+2]=-Math.random()*10+2}
 const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-const particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xF4EFE6,size:.035,transparent:true,opacity:.75}));scene.add(particles);
-let pointerX=0,pointerY=0,dragX=0,dragY=0,velX=0,velY=0,dragging=false,lastX=0,lastY=0,moved=0;
+scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xF4EFE6,size:.035,transparent:true,opacity:.7})));
+let px=0,py=0,dragX=0,dragY=0,velX=0,velY=0,dragging=false,lastX=0,lastY=0,moved=0;
 canvas.addEventListener('pointerdown',e=>{dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;if(!dragging)return;
-const dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);velY=dx*.005;velX=dy*.003;dragY+=velY;dragX+=velX;lastX=e.clientX;lastY=e.clientY});
+canvas.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+px=((e.clientX-r.left)/r.width-.5)*2;py=((e.clientY-r.top)/r.height-.5)*2;if(!dragging)return;
+const dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);
+velY=dx*.006;velX=dy*.004;dragY+=velY;dragX+=velX;lastX=e.clientX;lastY=e.clientY});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
-canvas.addEventListener('pointerup',e=>{dragging=false;if(moved>8)return;mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);
-const hit=ray.intersectObjects(cubes)[0];if(hit){label.textContent=hit.object.userData.name;label.classList.add('show');hit.object.scale.setScalar(1.7);
-setTimeout(()=>hit.object.scale.setScalar(1),450);setTimeout(()=>label.classList.remove('show'),2200)}});
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+canvas.addEventListener('pointerup',e=>{dragging=false;if(moved>8)return;const r=stage.getBoundingClientRect();
+mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,camera);
+const hit=ray.intersectObjects(cubes)[0];if(hit){label.textContent=hit.object.userData.name;label.classList.add('show');
+hit.object.scale.setScalar(1.8);setTimeout(()=>hit.object.scale.setScalar(1),450);
+setTimeout(()=>label.classList.remove('show'),2200)}});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-const clock=new THREE.Clock();let visible=true;document.addEventListener('visibilitychange',()=>visible=!document.hidden);
-function frame(){requestAnimationFrame(frame);if(!visible)return;const t=clock.getElapsedTime();
-const max=document.body.scrollHeight-innerHeight,s=max>0?scrollY/max:0;
+let onScreen=true;new IntersectionObserver(es=>onScreen=es[0].isIntersecting).observe(stage);
+const clock=new THREE.Clock();
+function frame(){requestAnimationFrame(frame);if(!onScreen||document.hidden)return;const t=clock.getElapsedTime();
 if(!dragging){dragY+=velY;dragX+=velX;velY*=.94;velX*=.94}
-world.rotation.y=(reduced?0:t*.28)+dragY+s*Math.PI*3.2+pointerX*.35;
-world.rotation.x=Math.sin(s*Math.PI*2)*.45+dragX+pointerY*.22;
-world.position.x=innerWidth<700?0:Math.cos(s*Math.PI*2)*2.45;
-world.position.y=innerWidth<700?1.55-s*.5:Math.sin(s*Math.PI*3)*.55;
-camera.position.set(pointerX*.7,.4-pointerY*.5+s*1.2,9-Math.sin(s*Math.PI)*2.1);
-camera.lookAt(0,world.position.y*.55,0);
-knot.rotation.z=reduced?.4:t*.16;wire.rotation.y=reduced?0:-t*.12;wire.rotation.x=reduced?0:t*.07;
-core.scale.setScalar(1+(reduced?0:Math.sin(t*2.2)*.08));
-rings.forEach((r,i)=>{if(!reduced){r.rotation.z+=.0025*(i+1);r.rotation.x+=.0012*(i+1)}});
+world.rotation.y=(reduced?0:t*.3)+dragY+px*.3;
+world.rotation.x=(reduced?0:Math.sin(t*.5)*.14)+dragX+py*.18;
+world.position.y=reduced?0:Math.sin(t*1.1)*.16;
+knot.rotation.z=reduced?.4:t*.17;wire.rotation.y=reduced?0:-t*.13;wire.rotation.x=reduced?0:t*.08;
+core.scale.setScalar(1+(reduced?0:Math.sin(t*2.2)*.09));
+rings.forEach((r,i)=>{if(!reduced){r.rotation.z+=.003*(i+1);r.rotation.x+=.0014*(i+1)}});
 cubes.forEach(c=>{const a=c.userData.angle+(reduced?0:t*c.userData.speed);
-c.position.set(Math.cos(a)*c.userData.radius,c.userData.y+(reduced?0:Math.sin(t*1.4+a)*.22),Math.sin(a)*c.userData.radius);
-if(!reduced){c.rotation.x+=.012;c.rotation.y+=.017}});
-particles.rotation.y=reduced?0:t*.012;renderer.render(scene,camera)}
+c.position.set(Math.cos(a)*c.userData.radius,c.userData.y+(reduced?0:Math.sin(t*1.5+a)*.2),Math.sin(a)*c.userData.radius);
+if(!reduced){c.rotation.x+=.013;c.rotation.y+=.018}});
+camera.position.x=px*.5;camera.position.y=.3-py*.35;camera.lookAt(0,0,0);
+renderer.render(scene,camera)}
 frame();
 }
 </script></body></html>
