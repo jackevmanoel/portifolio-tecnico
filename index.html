@@ -4,7 +4,17 @@
   <!-- portfolio-positioning: shopify-ecommerce -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jackeliny Vieira — Desenvolvedora de E-commerce | Shopify</title>
+<title>Jackeliny Vieira — Desenvolvedora Full Stack | Shopify e Integrações</title>
+<meta name="description" content="Portfólio de Jackeliny Vieira, desenvolvedora full stack com mais de 6 anos de programação: React, TypeScript, Node.js, Shopify Plus, integrações, APIs e automação.">
+<meta property="og:title" content="Jackeliny Vieira — Desenvolvedora Full Stack">
+<meta property="og:description" content="React, TypeScript, Node.js, Shopify Plus, integrações e automação. Cases técnicos e demos interativas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jackevmanoel.github.io/portifolio-tecnico/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://jackevmanoel.github.io/portifolio-tecnico/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123D32'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' fill='%23D8C8F8' text-anchor='middle'%3EJV%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jackeliny Vieira","jobTitle":"Desenvolvedora Full Stack","url":"https://jackevmanoel.github.io/portifolio-tecnico/","sameAs":["https://linkedin.com/in/jackeliny-vieiraaa","https://github.com/jackevmanoel"],"knowsAbout":["React","TypeScript","Node.js","Shopify Plus","Integrações","APIs","React Native","GitHub Actions"]}</script>
+
 <style>
   :root {
     --navy: #123D32;
@@ -14,7 +24,7 @@
     --paper: #F6F5F0;
     --paper-alt: #DCE9E1;
     --slate: #596B61;
-    --slate-light: #87978D;
+    --slate-light: #4F6357;
     --line: #D5DFD8;
     --white: #FFFFFF;
     --whatsapp: #DCE9E1;
@@ -23,6 +33,7 @@
     --volt: #D8C8F8;
     --green-mid: #204B3C;
     --lavender-soft: #D8C8F8;
+    --pink-text: #5B3FA8;
     --radius: 16px;
   }
 
@@ -62,7 +73,7 @@
   ::selection { background: var(--pink); color: var(--navy); }
 
   :focus-visible {
-    outline: 2px solid var(--pink);
+    outline: 3px solid var(--pink-text);
     outline-offset: 3px;
   }
 
@@ -105,7 +116,7 @@
     text-decoration: none;
     transition: color 0.15s ease;
   }
-  .nav-links a:hover { color: var(--pink); }
+  .nav-links a:hover { color: var(--pink-text); text-decoration: underline; }
   nav, header, section, footer { scroll-margin-top: 84px; }
 
   /* ---------- HERO ---------- */
@@ -116,7 +127,7 @@
   .eyebrow {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
-    color: var(--pink);
+    color: var(--pink-text);
     font-weight: 500;
     letter-spacing: 0.02em;
     display: flex;
@@ -129,7 +140,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--pink);
+    background: var(--pink-text);
     display: inline-block;
   }
   h1 {
@@ -321,11 +332,13 @@
     overflow: hidden;
     max-height: 0;
     opacity: 0;
+    visibility: hidden;
     transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.28s ease;
   }
   .field-conditional.open {
     max-height: 120px;
     opacity: 1;
+    visibility: visible;
   }
   .payload-label {
     font-size: 12px;
@@ -412,7 +425,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .career-highlight span b { color: var(--pink); }
+  .career-highlight span b { color: var(--pink-text); }
   .career-highlight small { color: var(--slate); font-size: 12px; }
   @media (max-width: 640px) {
     .career-highlight span { font-size: 13px; }
@@ -584,9 +597,10 @@
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 20px;
   }
+  .projects-grid > * { min-width: 0; }
   @media (max-width: 780px) {
     .projects-grid { grid-template-columns: 1fr; }
   }
@@ -601,13 +615,13 @@
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
   .project-card:hover {
-    border-color: var(--pink);
+    border-color: var(--pink-text);
     transform: translateY(-3px);
   }
   .project-num {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
-    color: var(--pink);
+    color: var(--pink-text);
     margin-bottom: 14px;
   }
   .project-card h3 {
@@ -631,7 +645,7 @@
     align-items: center;
     gap: 6px;
   }
-  .project-card:hover .project-link { color: var(--pink); }
+  .project-card:hover .project-link { color: var(--pink-text); }
 
 
   /* ---------- API REST INTERACTIVE CASE ---------- */
@@ -914,7 +928,7 @@
   }
   .portal-feature-list span {
     grid-row: span 2;
-    color: var(--pink);
+    color: var(--pink-text);
     font-size: 11px;
     font-weight: 800;
     padding-top: 2px;
@@ -938,7 +952,7 @@
   }
   .portal-architecture-node > span {
     grid-row: span 2;
-    color: var(--pink);
+    color: var(--pink-text);
     font-size: 11px;
     font-weight: 800;
   }
@@ -1129,7 +1143,7 @@
   .architecture-node small{display:block;color:var(--slate-light);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .architecture-node strong{display:block;margin-top:8px;color:var(--navy);font-size:15px}
   .architecture-node p{margin-top:6px;color:var(--slate);font-size:12px;line-height:1.5}
-  .architecture-node:after{content:'→';position:absolute;right:-13px;top:42%;z-index:2;color:var(--pink);font-weight:900}
+  .architecture-node:after{content:'→';position:absolute;right:-13px;top:42%;z-index:2;color:var(--pink-text);font-weight:900}
   .architecture-node:nth-child(4n):after,.architecture-node:last-child:after{display:none}
   .architecture-caption{margin-top:15px;color:var(--slate);font-size:12px}
   .case-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
@@ -1177,7 +1191,7 @@
   .lab-accordion summary::-webkit-details-marker{display:none}
   .lab-accordion summary strong{display:block;color:var(--navy);font-size:18px;margin-top:5px}
   .lab-accordion summary small{display:block;color:var(--slate);font-size:13px;margin-top:5px}
-  .accordion-indicator{font-size:24px;color:var(--pink);transition:transform .2s}
+  .accordion-indicator{font-size:24px;color:var(--pink-text);transition:transform .2s}
   .lab-accordion[open] .accordion-indicator{transform:rotate(45deg)}
   .lab-accordion .strategic-lab{margin:0 0 20px;padding:18px;border:0;background:transparent}
   @media(max-width:480px){.lab-accordion{padding:0 14px}.lab-accordion summary{padding:16px 0}}
@@ -1185,7 +1199,7 @@
   .project-accordion{margin:18px 0;border:1px solid var(--line);border-radius:16px;background:var(--white);overflow:hidden}
   .project-accordion summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 19px;color:var(--navy);font-weight:750;cursor:pointer;list-style:none}
   .project-accordion summary::-webkit-details-marker{display:none}
-  .project-accordion summary span{font-size:22px;color:var(--pink);transition:transform .2s}
+  .project-accordion summary span{font-size:22px;color:var(--pink-text);transition:transform .2s}
   .project-accordion[open] summary span{transform:rotate(45deg)}
   .project-accordion>article{margin:0!important;border-radius:0!important}
   .project-accordion[open] summary{border-bottom:1px solid var(--line)}
@@ -1221,12 +1235,15 @@
       Desenvolvimento de aplicações web, lojas Shopify, integrações e automações.
       Conecto tecnologia e operação para transformar necessidades de e-commerce em soluções digitais.
     </p>
+    <p class="hero-sub" style="margin-top:12px;font-size:15px"><strong>Disponibilidade imediata</strong> · CLT ou PJ · presencial ou híbrido em São Paulo e região metropolitana, remoto no Brasil.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#projetos">Ver cases técnicos <span aria-hidden="true">↗</span></a>
-      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener" >Contato profissional</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412?text=Ol%C3%A1%2C%20Jackeliny!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/jackeliny-vieiraaa" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="curriculo.html">Currículo</a>
     </div>
     <div class="hero-stack" aria-label="Tecnologias principais">
-      <span>Shopify</span><span>JavaScript</span><span>Liquid</span><span>React</span><span>Node.js</span><span>APIs</span>
+      <span>Shopify Plus</span><span>TypeScript</span><span>React</span><span>React Native</span><span>Node.js</span><span>APIs</span><span>GitHub Actions</span>
     </div>
   </div>
 </header>
@@ -1724,7 +1741,7 @@
       <div class="skill-group skill-group-primary">
         <h4>Core · Desenvolvimento</h4>
         <div class="tag-row">
-          <span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span>
+          <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">React Native</span><span class="tag">Node.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span>
         </div>
       </div>
       <div class="skill-group">
@@ -1742,7 +1759,7 @@
       <div class="skill-group">
         <h4>Infraestrutura</h4>
         <div class="tag-row">
-          <span class="tag">Cloudflare</span><span class="tag">VPS</span><span class="tag">Nginx</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">DigitalOcean</span>
+          <span class="tag">GitHub Actions</span><span class="tag">Cloudflare</span><span class="tag">VPS</span><span class="tag">Nginx</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">DigitalOcean</span>
         </div>
       </div>
       <div class="skill-group">
@@ -1759,11 +1776,14 @@
 <footer id="contato">
   <div class="wrap">
     <h2>Vamos conversar?</h2>
-    <p>Desenvolvimento Shopify, integrações e soluções digitais para e-commerce.</p>
+    <p>Desenvolvimento full stack, Shopify, integrações e automação. Disponibilidade imediata, CLT ou PJ, presencial ou híbrido em São Paulo e região metropolitana, remoto no Brasil.</p>
+    <p>jackevmanoel@icloud.com · (11) 96810-7412</p>
     <div class="footer-actions">
-      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/5511968107412?text=Ol%C3%A1%2C%20Jackeliny!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/jackeliny-vieiraaa" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="curriculo.html">Currículo</a>
       <a class="btn btn-email" href="mailto:jackevmanoel@icloud.com">E-mail</a>
-      <a class="btn btn-ghost" href="https://github.com/jackevmanoel/portifolio-tecnico" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/jackevmanoel" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="footer-meta">São Paulo, Brasil</div>
   </div>
@@ -2049,7 +2069,7 @@
     const catRun=document.getElementById('catalog-run'),catOut=document.getElementById('catalog-output');
     catRun?.addEventListener('click',()=>{const name=document.getElementById('catalog-name').value.trim();const image=document.getElementById('catalog-image').value;const desc=document.getElementById('catalog-description').value;const issues=[];if(!name)issues.push('Nome do produto ausente');if(image==='no')issues.push('Adicionar imagem principal');if(desc==='empty')issues.push('Criar descrição');if(desc==='short')issues.push('Expandir descrição com benefícios, uso e informações relevantes');const priority=issues.length?'Revisar '+issues.length+' item(ns)':'Cadastro básico consistente';catOut.textContent=JSON.stringify({product:name||null,checklist:{image:image==='yes',description:desc==='complete'},status:priority,recommendations:issues.length?issues:['Revisar SEO, atributos e consistência visual antes da publicação']},null,2);});
   })();
-\n</script>
+</script>
 
 </body>
 </html>
