@@ -308,7 +308,7 @@ select{font:inherit;font-size:12px;border-radius:999px;padding:7px 10px;backgrou
 
 <nav class="nav" id="nav">
   <a class="logo hide" href="#"><svg viewBox="0 0 28 18"><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#f4d898"/><stop offset="1" stop-color="#c8913f"/></linearGradient><g id="mark"><path d="M3 17 9 1h3L6 17zM10 17 16 1h3l-6 16zM17 17 23 1h3l-6 16z" fill="url(#mg)"/></g></defs><use href="#mark"/></svg>Jackeliny Vieira</a>
-  <div class="links hide"><a href="#" onclick="scrollTo({top:(document.body.scrollHeight-innerHeight)*.76,behavior:'smooth'});return false">PROJETOS</a><a href="#" onclick="scrollTo({top:(document.body.scrollHeight-innerHeight)*.245,behavior:'smooth'});return false">OPERAÇÃO<span class="plus">+</span></a><a href="#" onclick="scrollTo({top:(document.body.scrollHeight-innerHeight)*.64,behavior:'smooth'});return false">STACK</a><a href="#" onclick="document.getElementById('cv').classList.add('open');return false">CURRÍCULO</a></div>
+  <div class="links hide"><a href="#" onclick="scrollTo({top:(document.body.scrollHeight-innerHeight)*.803,behavior:'smooth'});return false">PROJETOS</a><a href="#" onclick="scrollTo({top:(document.body.scrollHeight-innerHeight)*.053,behavior:'smooth'});return false">OPERAÇÃO<span class="plus">+</span></a><a href="#" onclick="scrollTo({top:(document.body.scrollHeight-innerHeight)*.675,behavior:'smooth'});return false">STACK</a><a href="#" onclick="document.getElementById('cv').classList.add('open');return false">CURRÍCULO</a></div>
   <a class="navcta hide" target="_blank" href="https://wa.me/5511968107412">CONTATO</a>
 </nav>
 
@@ -340,7 +340,9 @@ function track(keys){
 }
 
 /* ---------- scroll → reel time (holds where the reel paused are shortened) ---------- */
-const MAP_S=[0,2.5,3.0,10.5,11.1,20.6], MAP_T=[3.2,5.7,7.0,14.5,15.7,25.2];
+/* trecho das cenas de conteudo (tau 7-22) esticado: 2.6 unidades de scroll por tau,
+   para cada cena ter permanencia legivel; hero e dashboard mantem o ritmo aprovado */
+const MAP_S=[0,2.5,3.0,16.78,25.58,28.7,45.08,50.52], MAP_T=[3.2,5.7,7.0,12.3,14.5,15.7,22.0,25.2];
 const END=MAP_S[MAP_S.length-1];
 function storyToTau(s){ for(let i=0;i<MAP_S.length-1;i++){ if(s<=MAP_S[i+1]) return lerp(MAP_T[i],MAP_T[i+1],(s-MAP_S[i])/(MAP_S[i+1]-MAP_S[i])); } return MAP_T[MAP_T.length-1]; }
 let K=1;
@@ -819,7 +821,7 @@ function domState(tau,now){
 
   document.querySelectorAll('.fill').forEach(el=>{
     const a=+el.dataset.in,b=+el.dataset.out;
-    const k=Math.min(seg(tau,a,a+.35),1-seg(tau,b-.35,b));
+    const k=Math.min(seg(tau,a,a+.3),1-seg(tau,b-.3,b));
     el.style.opacity=k;
     el.style.transform=innerWidth<=820?`translate3d(0,${(1-k)*24}px,0)`:`translate3d(${(el.classList.contains('right')?1:-1)*(1-k)*36}px,-50%,0)`;
     el.classList.toggle('on',k>.65);
